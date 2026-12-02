@@ -274,7 +274,7 @@ function lxSub(col, d){
   const p = [LX_NOMES[col] || col];
   if (d.descricao && d.descricao !== lxTitulo(d)) p.push(String(d.descricao).slice(0, 60));
   if (d.valor) p.push('R$ ' + Number(d.valor || 0).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}));
-  if (d.gratura) p.push('gratura ' + d.gratura);
+  if (d.gratura) p.push('gramatura ' + d.gratura);
   if (d.quantidade) p.push(d.quantidade + ' un.');
   if (d.vencimento) p.push('venc. ' + NovariData.mostrar(d.vencimento));
   return p.join(' · ');
