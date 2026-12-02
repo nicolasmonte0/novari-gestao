@@ -122,12 +122,64 @@
 .ped-app .x:hover{background:var(--hover);color:var(--ink)}
 .ped-app .form{display:grid;gap:14px}
 .ped-app .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* Janela "Novo/Editar pedido": seções, itens do pedido */
+.ped-app .dlg.lg{width:920px}
+.ped-app .dlg.lg .dlg-h{position:sticky;top:0;z-index:3;background:var(--surface)}
+.ped-app .dlg.lg .dlg-f{position:sticky;bottom:0;z-index:3;background:var(--surface)}
+.ped-app .pf{gap:0}
+.ped-app .fsec{padding:16px 0;border-top:1px solid var(--line)}
+.ped-app .fsec:first-child{border-top:0;padding-top:6px}
+.ped-app .fsec-t{margin:0 0 12px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.ped-app .fsec-t .cnt{background:var(--col);color:var(--ink-2);border-radius:999px;padding:1px 8px;font-size:11px;letter-spacing:0}
+.ped-app .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px}
+.ped-app .g4 .s2{grid-column:span 2}
+.ped-app .g4 .s4{grid-column:1/-1}
+.ped-app .itens{display:grid;gap:8px}
+.ped-app .it{display:grid;grid-template-columns:var(--cols);gap:8px 10px;align-items:start;padding:10px 10px 10px 0}
+.ped-app .itens .it:not(.it-h){border:1px solid var(--line);border-radius:9px;background:var(--col);padding:10px}
+.ped-app .it-h{padding:0 10px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.ped-app .it-n{font-size:12px;font-weight:700;color:var(--ink-2);padding-top:10px;white-space:nowrap}
+.ped-app .it-c{min-width:0}
+.ped-app .it-l{display:none;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.ped-app .it-t .tot{padding:10px 2px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ped-app .it-x{display:flex;justify-content:flex-end;padding-top:3px}
+.ped-app .it-x .x:hover{color:var(--alert)}
+.ped-app .it-f{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
+.ped-app .btn.add{border-style:dashed;font-weight:600}
+.ped-app .soma{color:var(--ink-2);font-size:13px}
+.ped-app .soma b{color:var(--ink);font-variant-numeric:tabular-nums;margin-left:4px}
+.ped-app .lnk{display:block;margin-top:5px;padding:0;border:0;background:none;color:var(--brand);font:inherit;font-size:12px;font-weight:600;text-align:left;cursor:pointer;text-decoration:underline}
+.ped-app .lucro-box{margin-top:12px;padding:9px 12px;border-radius:8px;background:var(--col);font-size:13px;display:flex;gap:8px;align-items:center}
+.ped-app .lucro-box b{font-variant-numeric:tabular-nums}
+@media (max-width:700px){
+  .ped-app .g4{grid-template-columns:1fr 1fr}
+  .ped-app .g4 .s2{grid-column:1/-1}
+  .ped-app .fsec:first-child .g4>div>.f{height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+  .ped-app .it-h{display:none}
+  .ped-app .it{grid-template-columns:1fr 1fr!important}
+  .ped-app .it-n{grid-column:1;grid-row:1;padding-top:6px}
+  .ped-app .it-x{grid-column:2;grid-row:1;padding-top:0}
+  .ped-app .it-d,.ped-app .it-t{grid-column:1/-1}
+  .ped-app .it-l{display:block}
+  .ped-app .it-t{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .ped-app .it-t .it-l{margin:0}
+  .ped-app .it-t .tot{padding:2px}
+}
+@media (max-width:340px){.ped-app .g4{grid-template-columns:1fr}.ped-app .g4 .s2{grid-column:auto}}
 .ped-app .f label{display:block;margin-bottom:5px;font-weight:600;font-size:12.5px;color:var(--ink-2)}
 .ped-app .inp{width:100%;padding:9px 11px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font-size:14px}
 .ped-app textarea.inp{resize:vertical;min-height:60px}
 .ped-app .tabs2{display:flex;gap:4px;padding:0 22px;border-bottom:1px solid var(--line)}
 .ped-app .tab2{border:0;background:none;padding:9px 10px;font-weight:500;font-size:13.5px;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer}
 .ped-app .tab2[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}
+.ped-app .itens-det{margin:4px 0 12px;border:1px solid var(--line);border-radius:9px;background:var(--col);padding:4px 12px}
+.ped-app .itens-det-t{padding:8px 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.ped-app .itens-det-t span{margin-left:6px;letter-spacing:0}
+.ped-app .itd{display:grid;grid-template-columns:20px minmax(0,1fr) auto auto;gap:4px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;align-items:start}
+.ped-app .itd .n{color:var(--muted);font-weight:600}
+.ped-app .itd .d{overflow-wrap:anywhere}
+.ped-app .itd .q{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ped-app .itd .v{font-weight:600;font-variant-numeric:tabular-nums;min-width:76px;text-align:right}
 .ped-app .kv{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
 .ped-app .kv dt{width:104px;flex:none;color:var(--muted);font-size:12.5px}
 .ped-app .kv dd{margin:0;overflow-wrap:anywhere}
@@ -452,6 +504,31 @@ function hasCusto(o) { return o.custo !== undefined && o.custo !== null && o.cus
 function custoTotal(o) { return (Number(o.custo) || 0) + (Number(o.frete) || 0) + (Number(o.despesas) || 0); }
 function lucro(o) { return (Number(o.valor) || 0) - custoTotal(o); }
 function margem(o) { const v = Number(o.valor) || 0; return v > 0 ? (lucro(o) / v) * 100 : null; }
+/* ---------- Itens do pedido ----------
+   O pedido guarda uma lista `itens` [{descricao, quantidade, valorUnit}]. Os campos de sempre
+   (descricao, quantidade, valorUnit) continuam gravados como RESUMO dos itens, para cartões, planilha,
+   Financeiro e o app antigo seguirem funcionando. Pedido antigo (sem `itens`) é lido como 1 item. */
+function itemNovo() { return { descricao: "", quantidade: "", valorUnit: "" }; }
+function itensDoPedido(o) {
+  if (Array.isArray(o.itens) && o.itens.length) {
+    return o.itens.map(i => ({ descricao: i.descricao || "", quantidade: i.quantidade == null ? "" : i.quantidade, valorUnit: i.valorUnit == null ? "" : i.valorUnit }));
+  }
+  return [{ descricao: o.descricao || "", quantidade: o.quantidade || "", valorUnit: o.valorUnit || "" }];
+}
+function itemTotal(i) { const q = Number(i.quantidade) || 0, v = Number(i.valorUnit) || 0; return q > 0 && v > 0 ? q * v : 0; }
+function somaItens(l) { return l.reduce((t, i) => t + itemTotal(i), 0); }
+function itemVazio(i) { return !String(i.descricao || "").trim() && !i.quantidade && !i.valorUnit; }
+function resumoItens(l) {
+  const u = l.filter(i => !itemVazio(i));
+  if (u.length <= 1) { const i = u[0] || {}; return { descricao: i.descricao || "", quantidade: i.quantidade || "", valorUnit: i.valorUnit || "" }; }
+  const q = u.reduce((t, i) => t + (Number(i.quantidade) || 0), 0);
+  return { descricao: u.map(i => String(i.descricao).trim()).join("; "), quantidade: q ? String(q) : "", valorUnit: "" };
+}
+function qtdItens(o) { return Array.isArray(o.itens) ? o.itens.length : 0; }
+function itensTexto(o) {
+  if (qtdItens(o) < 2) return "";
+  return o.itens.map(i => String(i.descricao || "") + (i.quantidade ? " — " + i.quantidade + " un." + (i.valorUnit ? " × " + formatBRL(i.valorUnit) : "") : "")).join(" | ");
+}
 /* ---------- Documento fiscal (NF) ---------- */
 const NF_LIMITE = 7; // dias; depois disso a etiqueta "Sem NF" fica vermelha
 const NF_COLS = [
@@ -670,33 +747,42 @@ function PedidosApp() {
     // pra um pedido novo nunca nascer sem card visível no painel.
     const usable = stagesRaw.find(s => groupOfStage(s.id, stagesRaw) !== "comercial");
     const defaultStatus = (usable || stagesRaw[0] || {}).id || "pendente";
-    setForm({ numero: "", cliente: "", descricao: "", quantidade: "", valorUnit: "", valor: "", custo: "", frete: "", despesas: "", prazo: "", status: defaultStatus, prioridade: "media", responsavel: "", observacoes: "", extras: {} });
+    setForm({ itens: [itemNovo()], numero: "", cliente: "", descricao: "", quantidade: "", valorUnit: "", valor: "", custo: "", frete: "", despesas: "", prazo: "", status: defaultStatus, prioridade: "media", responsavel: "", observacoes: "", extras: {} });
     setModal("add");
   }
-  function openEdit(o) { setForm({ ...o }); setModal("edit"); }
+  function openEdit(o) { setForm({ ...o, itens: itensDoPedido(o) }); setModal("edit"); }
   function openDetail(o) { setDetailId(o.id); setModal("detail"); }
 
   async function handleSave() {
-    if (!form.cliente || !form.cliente.trim() || !form.descricao || !form.descricao.trim()) {
-      flash("Preencha o cliente e a descrição.", "err"); return;
-    }
+    if (!form.cliente || !form.cliente.trim()) { flash("Preencha o cliente.", "err"); return; }
+    const lista = (form.itens || []).filter(i => !itemVazio(i));
+    if (!lista.length) { flash("Descreva pelo menos um item do pedido.", "err"); return; }
+    const semDesc = (form.itens || []).findIndex(i => !itemVazio(i) && !String(i.descricao || "").trim());
+    if (semDesc >= 0) { flash("Descreva o item " + (semDesc + 1) + ".", "err"); return; }
+    const itensSalvar = lista.map(i => ({ descricao: i.descricao || "", quantidade: i.quantidade || "", valorUnit: i.valorUnit || "" }));
+    const ped = { ...form, ...resumoItens(itensSalvar), itens: itensSalvar };
     let updated;
     if (modal === "add") {
-      updated = pushHistory({ ...form, id: uid(), criadoEm: new Date().toISOString(), historico: [] }, "Criado", "Pedido adicionado ao sistema");
+      updated = pushHistory({ ...ped, id: uid(), criadoEm: new Date().toISOString(), historico: [] }, "Criado", "Pedido adicionado ao sistema");
       flash("Pedido criado.");
     } else {
       const old = orders.find(o => o.id === form.id) || {};
       const ch = [];
-      if (old.status !== form.status) ch.push("Etapa: " + stageLabel(old.status, stagesRaw) + " → " + stageLabel(form.status, stagesRaw));
-      if (old.prazo !== form.prazo) ch.push("Prazo alterado");
-      if (old.valor !== form.valor) ch.push("Valor alterado");
-      if (old.quantidade !== form.quantidade) ch.push("Quantidade alterada");
-      if (old.valorUnit !== form.valorUnit) ch.push("Valor do produto alterado");
-      if (old.prioridade !== form.prioridade) ch.push("Prioridade alterada");
-      if (old.responsavel !== form.responsavel) ch.push("Responsável alterado");
-      if (old.observacoes !== form.observacoes) ch.push("Observações alteradas");
-      if (old.custo !== form.custo || old.frete !== form.frete || old.despesas !== form.despesas) ch.push("Custos atualizados");
-      updated = pushHistory({ ...form }, "Editado", ch.length ? ch.join(" · ") : "Campos atualizados");
+      const norm = l => JSON.stringify(l.map(i => [String(i.descricao || ""), String(i.quantidade || ""), String(i.valorUnit || "")]));
+      const itensMudaram = norm(itensDoPedido(old)) !== norm(itensSalvar);
+      if (old.status !== ped.status) ch.push("Etapa: " + stageLabel(old.status, stagesRaw) + " → " + stageLabel(ped.status, stagesRaw));
+      if (old.prazo !== ped.prazo) ch.push("Prazo alterado");
+      if (old.valor !== ped.valor) ch.push("Valor alterado");
+      if (itensMudaram) ch.push("Itens alterados (" + itensSalvar.length + ")");
+      else {
+        if (old.quantidade !== ped.quantidade) ch.push("Quantidade alterada");
+        if (old.valorUnit !== ped.valorUnit) ch.push("Valor do produto alterado");
+      }
+      if (old.prioridade !== ped.prioridade) ch.push("Prioridade alterada");
+      if (old.responsavel !== ped.responsavel) ch.push("Responsável alterado");
+      if (old.observacoes !== ped.observacoes) ch.push("Observações alteradas");
+      if (old.custo !== ped.custo || old.frete !== ped.frete || old.despesas !== ped.despesas) ch.push("Custos atualizados");
+      updated = pushHistory({ ...ped }, "Editado", ch.length ? ch.join(" · ") : "Campos atualizados");
       flash("Pedido atualizado.");
     }
     setModal(null);
@@ -836,7 +922,7 @@ function PedidosApp() {
       fieldLabel("valorUnit", fieldsRaw), fieldLabel("valor", fieldsRaw), fieldLabel("custo", fieldsRaw), fieldLabel("frete", fieldsRaw),
       fieldLabel("despesas", fieldsRaw), "Lucro (R$)", "Margem (%)", fieldLabel("prazo", fieldsRaw), "Etapa",
       fieldLabel("prioridade", fieldsRaw), fieldLabel("responsavel", fieldsRaw), fieldLabel("observacoes", fieldsRaw), "Documento fiscal", "Criado em",
-      ...customFields.map(f => f.label)];
+      ...customFields.map(f => f.label), "Itens (detalhe)"];
     const rows = orders.map(o => [
       o.id, o.numero || "", o.cliente, o.descricao, o.quantidade || "", o.valorUnit || "", o.valor || "",
       o.custo || "", o.frete || "", o.despesas || "",
@@ -844,7 +930,7 @@ function PedidosApp() {
       o.prazo ? formatDate(o.prazo) : "", stageLabel(o.status, stagesRaw),
       (PRIORITIES.find(p => p.id === o.prioridade) || {}).label || o.prioridade || "",
       o.responsavel || "", o.observacoes || "", nfTexto(o), o.criadoEm ? new Date(o.criadoEm).toLocaleDateString("pt-BR") : "",
-      ...customFields.map(f => (o.extras && o.extras[f.key]) || "")
+      ...customFields.map(f => (o.extras && o.extras[f.key]) || ""), itensTexto(o)
     ].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(","));
     download(new Blob(["\uFEFF" + [h.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" }), "pedidos-" + todayStr() + ".csv");
     flash("Planilha exportada.");
@@ -1200,7 +1286,7 @@ function PedidosApp() {
 
       {(modal === "add" || modal === "edit") && (
         <Overlay fixo onClose={() => setModal(null)}>
-          <div className="dlg" role="dialog" aria-modal="true" aria-label={modal === "add" ? "Novo pedido" : "Editar pedido"}>
+          <div className="dlg lg" role="dialog" aria-modal="true" aria-label={modal === "add" ? "Novo pedido" : "Editar pedido"}>
             <div className="dlg-h">
               <h2>{modal === "add" ? "Novo pedido" : "Editar pedido"}</h2>
               <button className="x" onClick={() => setModal(null)} aria-label="Fechar"><Ic n="x" /></button>
@@ -1278,7 +1364,9 @@ function OrderCard({ o, stage, onOpen, onEdit, onDel, onNext, onPrev, nfAct }) {
       <p className="desc">{tidy(o.descricao)}</p>
       {(o.quantidade || o.valor) && (
         <div className="meta">
-          {o.quantidade && <span><Ic n="package" />{Number(o.quantidade).toLocaleString("pt-BR")} un.</span>}
+          {qtdItens(o) > 1
+            ? <span><Ic n="package" />{qtdItens(o)} itens</span>
+            : o.quantidade && <span><Ic n="package" />{Number(o.quantidade).toLocaleString("pt-BR")} un.</span>}
           {o.valor && <span className="money">{formatBRL(o.valor)}</span>}
         </div>
       )}
@@ -1360,7 +1448,22 @@ function DetailPanel({ o, onClose, onEdit, onDelete, onNf }) {
       </div>
       <div className="dlg-b">
         {tab === "info"
-          ? <dl style={{ margin: 0 }}>{rows.map(r => <div className="kv" key={r[0]}><dt>{r[0]}</dt><dd className={r[2] ? "bad" : ""}>{r[1]}</dd></div>)}</dl>
+          ? <>
+            {qtdItens(o) > 1 && (
+              <div className="itens-det">
+                <div className="itens-det-t">Itens do pedido <span>{qtdItens(o)}</span></div>
+                {o.itens.map((i, n) => (
+                  <div className="itd" key={n}>
+                    <span className="n">{n + 1}</span>
+                    <span className="d">{i.descricao}</span>
+                    <span className="q">{i.quantidade ? Number(i.quantidade).toLocaleString("pt-BR") + " un." : ""}{i.valorUnit ? " × " + formatBRL(i.valorUnit) : ""}</span>
+                    <span className="v">{itemTotal(i) ? formatBRL(itemTotal(i)) : ""}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            <dl style={{ margin: 0 }}>{rows.map(r => <div className="kv" key={r[0]}><dt>{r[0]}</dt><dd className={r[2] ? "bad" : ""}>{r[1]}</dd></div>)}</dl>
+          </>
           : hist.length === 0
             ? <p style={{ color: "var(--muted)" }}>Sem histórico registrado.</p>
             : hist.map((h, i) => (
@@ -1818,72 +1921,122 @@ function FieldsManager({ fields, onClose, onSave }) {
 function FormBody({ form, setForm }) {
   const stages = useStages();
   const fields = useFields();
+  const [foco, setFoco] = useState(-1);
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
   function setExtra(k, v) { setForm(f => ({ ...f, extras: { ...(f.extras || {}), [k]: v } })); }
-  function setQuantidade(v) {
-    setForm(f => {
-      const next = { ...f, quantidade: v };
-      const q = Number(v) || 0, vu = Number(f.valorUnit) || 0;
-      if (!f.valor && q > 0 && vu > 0) next.valor = (q * vu).toFixed(2);
-      return next;
-    });
-  }
-  function setValorUnit(v) {
-    setForm(f => {
-      const next = { ...f, valorUnit: v };
-      const q = Number(f.quantidade) || 0, vu = Number(v) || 0;
-      if (!f.valor && q > 0 && vu > 0) next.valor = (q * vu).toFixed(2);
-      return next;
-    });
-  }
+  const vis = k => { const f = fields.find(x => x.key === k); return !f || f.visible !== false; };
+  const lab = k => fieldLabel(k, fields);
+  const itens = form.itens && form.itens.length ? form.itens : [itemNovo()];
+  const soma = somaItens(itens);
 
-  function renderField(f) {
-    const isCustom = !DEFAULT_FIELDS.some(d => d.key === f.key);
-    if (isCustom) {
-      const v = (form.extras || {})[f.key] || "";
-      const onCh = e => setExtra(f.key, e.target.value);
-      if (f.type === "textarea") return <Field key={f.key} label={f.label}><textarea className="inp" rows={2} value={v} onChange={onCh} /></Field>;
-      return <Field key={f.key} label={f.label}><input className="inp" type={f.type === "number" ? "number" : f.type === "date" ? "date" : "text"} value={v} onChange={onCh} /></Field>;
-    }
-    switch (f.key) {
-      case "quantidade": return <Field key={f.key} label={f.label}><input className="inp" type="number" value={form.quantidade || ""} onChange={e => setQuantidade(e.target.value)} placeholder="0" /></Field>;
-      case "valorUnit": return <Field key={f.key} label={f.label}><input className="inp" type="number" step="0.01" value={form.valorUnit || ""} onChange={e => setValorUnit(e.target.value)} placeholder="Opcional · por unidade" /></Field>;
-      case "valor": return <Field key={f.key} label={f.label}><input className="inp" type="number" step="0.01" value={form.valor || ""} onChange={e => set("valor", e.target.value)} placeholder="0,00" /></Field>;
-      case "custo": return <Field key={f.key} label={f.label}><input className="inp" type="number" step="0.01" value={form.custo || ""} onChange={e => set("custo", e.target.value)} placeholder="Opcional" /></Field>;
-      case "frete": return <Field key={f.key} label={f.label}><input className="inp" type="number" step="0.01" value={form.frete || ""} onChange={e => set("frete", e.target.value)} placeholder="Opcional" /></Field>;
-      case "despesas": return <Field key={f.key} label={f.label}><input className="inp" type="number" step="0.01" value={form.despesas || ""} onChange={e => set("despesas", e.target.value)} placeholder="Opcional" /></Field>;
-      case "prazo": return <Field key={f.key} label={f.label}><input className="inp" type="date" value={form.prazo || ""} onChange={e => set("prazo", e.target.value)} /></Field>;
-      case "responsavel": return <Field key={f.key} label={f.label}><input className="inp" value={form.responsavel || ""} onChange={e => set("responsavel", e.target.value)} placeholder="Quem está produzindo" /></Field>;
-      case "numero": return <Field key={f.key} label={f.label}><input className="inp" value={form.numero || ""} onChange={e => set("numero", e.target.value)} placeholder="Ex.: 60893/2025" /></Field>;
-      case "observacoes": return <Field key={f.key} label={f.label}><textarea className="inp" rows={2} value={form.observacoes || ""} onChange={e => set("observacoes", e.target.value)} placeholder="Anotações importantes" /></Field>;
-      case "prioridade": return (
-        <Field key={f.key} label={f.label}>
-          <select className="inp" value={form.prioridade || "media"} onChange={e => set("prioridade", e.target.value)}>
-            {PRIORITIES.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
-          </select>
-        </Field>
-      );
-      default: return null;
-    }
+  // Altera a lista de itens. O "valor da licitação" acompanha a soma dos itens enquanto estiver
+  // vazio ou igual à soma anterior; se você digitou outro valor, ele nunca é sobrescrito.
+  function setItens(fn) {
+    setForm(f => {
+      const antes = f.itens && f.itens.length ? f.itens : [itemNovo()];
+      const depois = fn(antes);
+      const next = { ...f, itens: depois };
+      const sAntes = somaItens(antes), sDepois = somaItens(depois), v = Number(f.valor) || 0;
+      if (sDepois > 0 && (!f.valor || Math.abs(v - sAntes) < 0.005)) next.valor = sDepois.toFixed(2);
+      return next;
+    });
+  }
+  const setItem = (i, k, v) => setItens(l => l.map((it, j) => j === i ? { ...it, [k]: v } : it));
+  const addItem = () => { setItens(l => [...l, itemNovo()]); setFoco(itens.length); };
+  const delItem = i => { setFoco(-1); setItens(l => l.length > 1 ? l.filter((_, j) => j !== i) : l); };
+
+  const visQ = vis("quantidade"), visU = vis("valorUnit"), showTot = visQ && visU;
+  const cols = ["30px", "minmax(0,1fr)", visQ ? "96px" : "", visU ? "132px" : "", showTot ? "118px" : "", "32px"].filter(Boolean).join(" ");
+  const campoValor = k => ({ valor: "0,00", custo: "Opcional", frete: "Opcional", despesas: "Opcional" })[k];
+  const valoresVis = ["valor", "custo", "frete", "despesas"].filter(vis);
+  const customs = fields.filter(f => !DEFAULT_FIELDS.some(d => d.key === f.key) && f.visible !== false);
+
+  function renderCustom(f) {
+    const v = (form.extras || {})[f.key] || "";
+    const onCh = e => setExtra(f.key, e.target.value);
+    if (f.type === "textarea") return <div className="s4" key={f.key}><Field label={f.label}><textarea className="inp" rows={2} value={v} onChange={onCh} /></Field></div>;
+    return <div className="s2" key={f.key}><Field label={f.label}><input className="inp" type={f.type === "number" ? "number" : f.type === "date" ? "date" : "text"} value={v} onChange={onCh} /></Field></div>;
   }
 
   return (
-    <div className="form">
-      <Field label="Cliente ou órgão público *"><input className="inp" value={form.cliente || ""} onChange={e => set("cliente", e.target.value)} placeholder="Nome do cliente ou secretaria" /></Field>
-      <Field label="Descrição do item ou lote *"><textarea className="inp" rows={3} value={form.descricao || ""} onChange={e => set("descricao", e.target.value)} placeholder="Descreva o pedido ou lote" /></Field>
-      {fields.filter(f => f.visible !== false).map(renderField)}
-      {hasCusto(form) && (
-        <Field label="Lucro estimado">
-          <div className="inp" style={{ background: "var(--col)", color: lucro(form) < 0 ? "var(--alert)" : "var(--ok)", fontWeight: 600, display: "flex", alignItems: "center" }}>
-            {formatBRL(lucro(form))}{margem(form) !== null ? " · " + margem(form).toFixed(1) + "%" : ""}
+    <div className="form pf">
+      <section className="fsec">
+        <h3 className="fsec-t">Pedido</h3>
+        <div className="g4">
+          <div className="s2"><Field label="Cliente ou órgão público *"><input className="inp" value={form.cliente || ""} onChange={e => set("cliente", e.target.value)} placeholder="Nome do cliente ou secretaria" /></Field></div>
+          {vis("responsavel") && <div className="s2"><Field label={lab("responsavel")}><input className="inp" value={form.responsavel || ""} onChange={e => set("responsavel", e.target.value)} placeholder="Quem está produzindo" /></Field></div>}
+          {vis("numero") && <div><Field label={lab("numero")}><input className="inp" value={form.numero || ""} onChange={e => set("numero", e.target.value)} placeholder="Ex.: 60893/2025" /></Field></div>}
+          {vis("prazo") && <div><Field label={lab("prazo")}><input className="inp" type="date" value={form.prazo || ""} onChange={e => set("prazo", e.target.value)} /></Field></div>}
+          {vis("prioridade") && <div><Field label={lab("prioridade")}>
+            <select className="inp" value={form.prioridade || "media"} onChange={e => set("prioridade", e.target.value)}>
+              {PRIORITIES.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
+            </select></Field></div>}
+          <div><Field label="Etapa">
+            <select className="inp" value={form.status || (stages[0] || {}).id || ""} onChange={e => set("status", e.target.value)}>
+              {stages.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
+            </select></Field></div>
+        </div>
+      </section>
+
+      <section className="fsec">
+        <h3 className="fsec-t">Itens do pedido <span className="cnt">{itens.length}</span></h3>
+        <div className="itens" style={{ "--cols": cols }}>
+          <div className="it it-h" aria-hidden="true">
+            <span></span><span>Descrição do item ou lote *</span>
+            {visQ && <span>{lab("quantidade")}</span>}
+            {visU && <span>{lab("valorUnit")}</span>}
+            {showTot && <span>Total do item</span>}
+            <span></span>
           </div>
-        </Field>
+          {itens.map((it, i) => (
+            <div className="it" key={i}>
+              <span className="it-n">{itens.length > 1 ? "Item " + (i + 1) : "Item"}</span>
+              <div className="it-c it-d"><span className="it-l">Descrição do item ou lote *</span>
+                <textarea className="inp" rows={2} autoFocus={i === foco} value={it.descricao || ""} onChange={e => setItem(i, "descricao", e.target.value)} placeholder="Descreva o item ou lote" aria-label={"Descrição do item " + (i + 1)} /></div>
+              {visQ && <div className="it-c it-q"><span className="it-l">{lab("quantidade")}</span>
+                <input className="inp" type="number" min="0" value={it.quantidade || ""} onChange={e => setItem(i, "quantidade", e.target.value)} placeholder="0" aria-label={"Quantidade do item " + (i + 1)} /></div>}
+              {visU && <div className="it-c it-u"><span className="it-l">{lab("valorUnit")}</span>
+                <input className="inp" type="number" step="0.01" min="0" value={it.valorUnit || ""} onChange={e => setItem(i, "valorUnit", e.target.value)} placeholder="Por unidade" aria-label={"Valor unitário do item " + (i + 1)} /></div>}
+              {showTot && <div className="it-c it-t"><span className="it-l">Total do item</span><div className="tot">{itemTotal(it) ? formatBRL(itemTotal(it)) : "—"}</div></div>}
+              <div className="it-x">{itens.length > 1 && <button type="button" className="x" onClick={() => delItem(i)} aria-label={"Remover item " + (i + 1)} title="Remover este item"><Ic n="trash" /></button>}</div>
+            </div>
+          ))}
+        </div>
+        <div className="it-f">
+          <button type="button" className="btn add" onClick={addItem}><Ic n="plus" />Adicionar item</button>
+          {showTot && soma > 0 && <span className="soma">Soma dos itens <b>{formatBRL(soma)}</b></span>}
+        </div>
+      </section>
+
+      {(valoresVis.length > 0 || hasCusto(form)) && (
+        <section className="fsec">
+          <h3 className="fsec-t">Valores</h3>
+          <div className="g4">
+            {valoresVis.map(k => (
+              <div key={k}><Field label={lab(k)}>
+                <input className="inp" type="number" step="0.01" value={form[k] || ""} onChange={e => set(k, e.target.value)} placeholder={campoValor(k)} />
+                {k === "valor" && showTot && soma > 0 && Math.abs((Number(form.valor) || 0) - soma) > 0.005 &&
+                  <button type="button" className="lnk" onClick={() => set("valor", soma.toFixed(2))}>Usar a soma dos itens ({formatBRL(soma)})</button>}
+              </Field></div>
+            ))}
+          </div>
+          {hasCusto(form) && (
+            <div className="lucro-box" style={{ color: lucro(form) < 0 ? "var(--alert)" : "var(--ok)" }}>
+              Lucro estimado <b>{formatBRL(lucro(form))}{margem(form) !== null ? " · " + margem(form).toFixed(1) + "%" : ""}</b>
+            </div>
+          )}
+        </section>
       )}
-      <Field label="Etapa">
-        <select className="inp" value={form.status || (stages[0] || {}).id || ""} onChange={e => set("status", e.target.value)}>
-          {stages.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
-        </select>
-      </Field>
+
+      {(vis("observacoes") || customs.length > 0) && (
+        <section className="fsec">
+          <h3 className="fsec-t">Outras informações</h3>
+          <div className="g4">
+            {vis("observacoes") && <div className="s4"><Field label={lab("observacoes")}><textarea className="inp" rows={2} value={form.observacoes || ""} onChange={e => set("observacoes", e.target.value)} placeholder="Anotações importantes" /></Field></div>}
+            {customs.map(renderCustom)}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
