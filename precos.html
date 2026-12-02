@@ -134,9 +134,11 @@ textarea.inp{resize:vertical}
 .imp-ok{color:var(--ok);font-weight:600;font-size:13px}
 @media (max-width:640px){
   .row2,.row3{grid-template-columns:1fr}
-  .frow{grid-template-columns:1fr 1fr}
+  .row2.keep{grid-template-columns:1fr 1fr}
+  .frow{grid-template-columns:1fr 1fr;position:relative}
   .frow .nm{grid-column:1/-1}
-  .frow .rm{grid-column:2;justify-self:end}
+  .frow .nm .inp{width:calc(100% - 40px)}
+  .frow .rm{position:absolute;top:31px;right:8px}
 }
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:900;background:var(--brand);color:var(--brand-ink);padding:10px 16px;border-radius:9px;font-size:13.5px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .back{display:none!important}
@@ -452,11 +454,11 @@ function PrecoDialog({initial, nomesForn, onClose, onSaved}) {
       <div className="form">
         <div className="f"><label>Papel / produto</label>
           <input className="inp" autoFocus value={form.papel} onChange={e => set('papel', e.target.value)} placeholder="Ex.: Couchê Brilho" /></div>
-        <div className="row2">
+        <div className="row2 keep">
           <div className="f"><label>Gratura</label>
             <input className="inp" value={form.gratura} onChange={e => set('gratura', e.target.value)} placeholder="Ex.: 150" /></div>
-          <div className="f"><label>Qde de folhas (no pacote)</label>
-            <input className="inp" inputMode="numeric" value={form.qtdFls} onChange={e => set('qtdFls', e.target.value)} placeholder="Ex.: 250" /></div>
+          <div className="f"><label>Qde de folhas</label>
+            <input className="inp" inputMode="numeric" value={form.qtdFls} onChange={e => set('qtdFls', e.target.value)} placeholder="Ex.: 250 por pacote" /></div>
         </div>
         <div>
           <div className="fsec-t">Preço por fornecedor</div>
