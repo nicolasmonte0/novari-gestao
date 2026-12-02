@@ -156,6 +156,7 @@ select.inp{appearance:auto}
   <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
   <symbol id="i-briefcase" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
 </svg>
 
 <div id="root"></div>
@@ -195,6 +196,7 @@ const NAV_ITEMS = [
   {key:'administrativo', nome:'Administrativo', icon:'building', href:'administrativo.html'},
   {key:'estoque', nome:'Estoque', icon:'box', href:'estoque.html'},
   {key:'licitacao', nome:'Licitação', icon:'gavel', href:'licitacao.html'},
+  {key:'precos', nome:'Busca de Preço', icon:'tag', href:'precos.html'},
 ];
 function Sidebar() {
   return (
@@ -258,12 +260,13 @@ const LX_COLECOES = [
   {col:'editais', modulo:'Licitação'}, {col:'concorrentes', modulo:'Licitação'},
   {col:'certidoes', modulo:'Administrativo'}, {col:'documentos', modulo:'Administrativo'},
   {col:'licencas', modulo:'Administrativo'}, {col:'patrimonio', modulo:'Administrativo'},
+  {col:'precos', modulo:'Busca de Preço'},
 ];
 const LX_NOMES = {contatos:'Cliente', orcamentos:'Orçamento', pedidos:'Pedido', contas_pagar:'Conta a pagar', contas_receber:'Conta a receber',
   notas_entrada:'Nota de entrada', notas_saida:'Nota de saída', estoque_itens:'Item de estoque', estoque_movimentacoes:'Movimentação de estoque',
-  editais:'Edital', concorrentes:'Concorrente', certidoes:'Certidão', documentos:'Documento', licencas:'Licença', patrimonio:'Patrimônio'};
+  editais:'Edital', concorrentes:'Concorrente', certidoes:'Certidão', documentos:'Documento', licencas:'Licença', patrimonio:'Patrimônio', precos:'Preço'};
 function lxTitulo(d){
-  const k = ['nome','cliente','descricao','titulo','objeto','orgao','razaoSocial','itemNome','numero','fornecedor'];
+  const k = ['nome','cliente','descricao','titulo','objeto','orgao','razaoSocial','itemNome','numero','fornecedor','papel'];
   for (const x of k) if (d[x] && String(d[x]).trim()) return String(d[x]).trim();
   return '(sem nome)';
 }
@@ -271,6 +274,7 @@ function lxSub(col, d){
   const p = [LX_NOMES[col] || col];
   if (d.descricao && d.descricao !== lxTitulo(d)) p.push(String(d.descricao).slice(0, 60));
   if (d.valor) p.push('R$ ' + Number(d.valor || 0).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}));
+  if (d.gratura) p.push('gratura ' + d.gratura);
   if (d.quantidade) p.push(d.quantidade + ' un.');
   if (d.vencimento) p.push('venc. ' + NovariData.mostrar(d.vencimento));
   return p.join(' · ');

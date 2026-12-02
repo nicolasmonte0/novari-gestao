@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Busca de Preço - Novari Print</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" integrity="sha384-AQ3POAMqIhwS81FrUH95ekxqBZHeP5tG2JfEL3+7GuTtfRLWnrRh32UxwzM+//A9" crossorigin="anonymous"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" integrity="sha384-qn4Jh88HhJA8dplNQyGjOh9OGI4izVhrfj/qIFgaKcdgOE06pXqIKGlsCILZcLAC" crossorigin="anonymous"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" integrity="sha384-TnlRYaR4JYz/lpaGuaiU61PjNberSA4vjLjtF+oRC/IkohkJqnWxw5EmDSOt1vA1" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@8.1.1/babel.min.js" integrity="sha384-r5Ldzi45mT2cLBHDFFiSsTooTu4rFdkBdx9D50zWqSmJ8FLuJkQQTF7h6ERx/NX0" crossorigin="anonymous"></script>
+<script type="text/babel" src="auth-gate.js?v=20261111a"></script>
+<script src="mobile.js?v=20261110c"></script>
+<link rel="stylesheet" href="novari.css?v=20261110e">
+<style>
+
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 60px}
+.page-h{margin:0 0 20px}
+.page-h h1{margin:0 0 4px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.page-h p{margin:0;color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);color:var(--ink);font-weight:500;font-size:13.5px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{filter:brightness(1.15)}
+.btn.danger{color:var(--alert);border-color:var(--alert)}
+.btn.danger:hover{background:var(--alert-bg)}
+.btn.sm{height:30px;font-size:12px;padding:0 10px}
+.btn[disabled]{opacity:.5;cursor:default}
+
+.c-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.c-top .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Busca */
+.sbox{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:12px;padding:0 16px;box-shadow:0 1px 2px rgba(17,27,51,.04)}
+.sbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,134,199,.15)}
+.sbox .ic{width:20px;height:20px;color:var(--muted)}
+.sbox input{flex:1;min-width:0;border:0;background:none;height:54px;font-size:16px;color:var(--ink);outline:none;font-family:inherit}
+.sbox .clear{font-size:12.5px;color:var(--accent);font-weight:600;cursor:pointer;background:none;border:0;padding:6px 4px;font-family:inherit}
+.dica{margin:8px 2px 0;font-size:12.5px;color:var(--muted)}
+.dica button{border:0;background:none;padding:0;margin:0 2px;font:inherit;color:var(--accent);font-weight:600;cursor:pointer}
+.fbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 12px}
+.fbar .lab{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink-2);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.chip:hover{background:var(--hover)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chip .n{font-weight:500;opacity:.7}
+.fbar .sp{flex:1}
+.fbar select{height:30px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;padding:0 8px}
+.total-line{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.total-line b{color:var(--ink);font-weight:700}
+
+/* Tabela de resultados */
+.tbl-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:auto}
+table.pt{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;font-variant-numeric:tabular-nums}
+table.pt th,table.pt td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.pt thead th{background:var(--col);color:var(--ink-2);font-size:12px;font-weight:700;position:sticky;top:0;z-index:1}
+table.pt thead tr.g1 th{border-bottom:0;padding-bottom:4px;text-align:center}
+table.pt thead tr.g1 th.l{text-align:left}
+table.pt thead tr.g1 th.r{text-align:right}
+table.pt thead tr.g2 th{padding-top:2px;font-weight:600;color:var(--muted);font-size:11.5px}
+table.pt thead th.l,table.pt td.l{text-align:left}
+table.pt thead th.c,table.pt td.c{text-align:center}
+table.pt tbody tr{cursor:pointer}
+table.pt tbody tr:hover td{background:var(--hover)}
+table.pt tbody tr:last-child td{border-bottom:0}
+table.pt td.papel{font-weight:600;color:var(--ink);white-space:normal;min-width:180px}
+table.pt .gs{border-left:1px solid var(--line)}
+table.pt td.vazio{color:var(--muted);opacity:.55}
+.best{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;color:var(--ok);font-weight:700}
+.best i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ok-bg);color:var(--ok);border-radius:999px;padding:2px 7px}
+td.bestc{background:var(--ok-bg)}
+table.pt tbody tr:hover td.bestc{background:var(--ok-bg)}
+.edit-ic{color:var(--muted)}
+
+/* Cartões (celular) */
+.pcards{display:none;flex-direction:column;gap:10px}
+.pcard{display:block;width:100%;text-align:left;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font:inherit;color:inherit}
+.pcard h4{margin:0 0 2px;font-size:14.5px;font-weight:700}
+.pcard .sub{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.pcard .fl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.pcard .fl .nm{font-weight:600}
+.pcard .fl .vl{color:var(--ink-2);text-align:right}
+.pcard .fl.b .vl,.pcard .fl.b .nm{color:var(--ok);font-weight:700}
+@media (max-width:760px){
+  .tbl-box{display:none}
+  .pcards{display:flex}
+  .sbox input{height:48px;font-size:15px}
+}
+
+.empty{color:var(--muted);padding:34px 0;text-align:center}
+.empty b{color:var(--ink)}
+.empty .acts{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.loading{color:var(--muted);padding:30px 0;text-align:center}
+
+/* Janelas */
+.ov{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(9,14,28,.55)}
+.dlg{width:600px;max-width:100%;max-height:92vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg.lg{width:820px}
+.dlg-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 22px 10px}
+.dlg-h h2{margin:0;font-size:16px;font-weight:700}
+.dlg-b{padding:6px 22px 18px}
+.dlg-f{display:flex;gap:8px;justify-content:space-between;padding:14px 22px;border-top:1px solid var(--line)}
+.dlg-f .right{display:flex;gap:8px}
+.x{width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:var(--muted);cursor:pointer;flex:none}
+.x:hover{background:var(--hover);color:var(--ink)}
+.form{display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.f label{display:block;margin-bottom:5px;font-weight:600;font-size:12.5px;color:var(--ink-2)}
+.inp{width:100%;padding:9px 11px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink);font-size:14px;font-family:inherit}
+.inp:focus{border-color:var(--accent);outline:none}
+textarea.inp{resize:vertical}
+.err{color:var(--alert);font-size:12.5px;margin:-4px 0 0}
+.hint-w{background:var(--warn-bg);color:var(--warn);font-size:12.5px;line-height:1.45;border-radius:8px;padding:9px 12px;font-weight:500}
+.hint-w b{font-weight:700}
+.hint-i{background:var(--col);color:var(--ink-2);font-size:12.5px;line-height:1.5;border-radius:8px;padding:10px 12px}
+.hint-i b{color:var(--ink)}
+.fsec-t{margin:4px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.frows{display:grid;gap:8px}
+.frow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 32px;gap:10px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--col)}
+.frow .f label{font-size:11.5px;color:var(--muted)}
+.frow .x:hover{color:var(--alert)}
+.addrow{margin-top:8px}
+.imp-prev{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:9px}
+.imp-prev table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.imp-prev th,.imp-prev td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.imp-prev th{background:var(--col);position:sticky;top:0;color:var(--ink-2);font-size:11.5px}
+.imp-prev td.n{text-align:right}
+.imp-ok{color:var(--ok);font-weight:600;font-size:13px}
+@media (max-width:640px){
+  .row2,.row3{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr 1fr}
+  .frow .nm{grid-column:1/-1}
+  .frow .rm{grid-column:2;justify-self:end}
+}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:900;background:var(--brand);color:var(--brand-ink);padding:10px 16px;border-radius:9px;font-size:13.5px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.back{display:none!important}
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+  <symbol id="i-trending" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73Z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 24 24"><path d="m14.5 12.5-8 8a2.12 2.12 0 1 1-3-3l8-8"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+</svg>
+
+<div id="root"></div>
+
+<script type="text/babel">
+const {useState, useEffect, useMemo, useRef} = React;
+
+/* ---------- Lixeira: excluir vira "mover para a lixeira" (reversível) ---------- */
+function lixeiraCampos(){
+  return {excluido:true, excluidoEm: firebase.firestore.FieldValue.serverTimestamp(), excluidoPor: ((firebase.auth().currentUser || {}).email) || ''};
+}
+function confirmarLixeira(oque, extra){
+  return new Promise(resolve => {
+    const bg = document.createElement('div');
+    bg.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(10,16,32,.45);display:flex;align-items:center;justify-content:center;padding:16px';
+    const box = document.createElement('div');
+    box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true');
+    box.style.cssText = 'width:400px;max-width:100%;background:var(--surface,#fff);color:var(--ink,#111B33);border:1px solid var(--line,#E2E6EE);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:20px 22px;font:14px/1.45 Inter,system-ui,sans-serif';
+    const h = document.createElement('h3'); h.textContent = 'Mover para a lixeira?'; h.style.cssText = 'margin:0 0 6px;font-size:16px';
+    const p = document.createElement('p'); p.style.cssText = 'margin:0 0 16px;font-size:13.5px;color:var(--ink-2,#4B5673)';
+    p.textContent = oque + ' sai da lista, mas fica na Lixeira e pode ser restaurado quando quiser.' + (extra ? ' ' + extra : '');
+    const f = document.createElement('div'); f.style.cssText = 'display:flex;justify-content:flex-end;gap:8px';
+    const bc = document.createElement('button'); bc.type = 'button'; bc.textContent = 'Cancelar';
+    bc.style.cssText = 'height:36px;padding:0 14px;border:1px solid var(--line-strong,#CFD6E2);border-radius:7px;background:var(--surface,#fff);color:var(--ink,#111B33);font:inherit;cursor:pointer';
+    const bo = document.createElement('button'); bo.type = 'button'; bo.textContent = 'Mover para a lixeira';
+    bo.style.cssText = 'height:36px;padding:0 14px;border:1px solid #B42318;border-radius:7px;background:#B42318;color:#fff;font:inherit;font-weight:600;cursor:pointer';
+    function fim(v){ document.removeEventListener('keydown', tecla, true); bg.remove(); resolve(v); }
+    function tecla(e){ if (e.key === 'Escape') { e.stopPropagation(); fim(false); } }
+    bc.onclick = () => fim(false); bo.onclick = () => fim(true);
+    bg.onclick = e => { if (e.target === bg) fim(false); };
+    document.addEventListener('keydown', tecla, true);
+    f.appendChild(bc); f.appendChild(bo); box.appendChild(h); box.appendChild(p); box.appendChild(f); bg.appendChild(box);
+    document.body.appendChild(bg); bc.focus();
+  });
+}
+
+const FIREBASE_CONFIG = {
+  apiKey:            "AIzaSyBLIEql90vc_KqDCbTyflRKJEbWrC-fSjo",
+  authDomain:        "licitatrack.firebaseapp.com",
+  projectId:         "licitatrack",
+  storageBucket:     "licitatrack.firebasestorage.app",
+  messagingSenderId: "459723534294",
+  appId:             "1:459723534294:web:2e4ccc95565c6ef0c3be77"
+};
+let db = null;
+try {
+  if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+  db = firebase.firestore();
+} catch(e) { console.error(e); }
+
+const PAINEL_URL = "./";
+
+function Icon({name, className}) {
+  return <svg className={className || "ic"} viewBox="0 0 24 24"><use href={"#i-" + name} /></svg>;
+}
+
+/* ── Header (padrão) ─────────────────────── */
+const ACTIVE = "precos";
+const NAV_ITEMS = [
+  {key:'index', nome:'Painel', icon:'grid', href:'index.html'},
+  {key:'contatos', nome:'Clientes', icon:'users', href:'contatos.html'},
+  {key:'vendas', nome:'Vendas', icon:'trending', href:'vendas.html'},
+  {key:'pedidos', nome:'Pedidos', icon:'package', href:'pedidos.html'},
+  {key:'financeiro', nome:'Financeiro', icon:'wallet', href:'financeiro.html'},
+  {key:'administrativo', nome:'Administrativo', icon:'building', href:'administrativo.html'},
+  {key:'estoque', nome:'Estoque', icon:'box', href:'estoque.html'},
+  {key:'licitacao', nome:'Licitação', icon:'gavel', href:'licitacao.html'},
+  {key:'precos', nome:'Busca de Preço', icon:'tag', href:'precos.html'},
+];
+function Sidebar() {
+  return (
+    <aside className="side">
+      <a href={PAINEL_URL} className="side-brand">
+        <img src="novari-icon.png" alt="Novari Print" />
+        <div><div className="nm">Novari Print</div><div className="sb">Gestão</div></div>
+      </a>
+      <nav className="nav">
+        {NAV_ITEMS.map(n => (
+          <a key={n.key} className={"navi" + (n.key===ACTIVE ? " active" : "")}
+             href={n.href} target={n.ext ? "_blank" : undefined} rel={n.ext ? "noopener" : undefined}>
+            <Icon name={n.icon} />{n.nome}
+          </a>
+        ))}
+        <div className="lab">Sistema</div>
+        <a className={"navi" + (ACTIVE==="lixeira" ? " active" : "")} href="lixeira.html"><Icon name="trash" />Lixeira</a>
+        <span className="navi soon"><Icon name="chart" />Relatórios</span>
+        <span className="navi soon"><Icon name="settings" />Configurações</span>
+      </nav>
+    </aside>
+  );
+}
+function toggleTheme(){
+  const r = document.documentElement;
+  let cur = r.getAttribute('data-theme');
+  if(!cur) cur = (window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches) ? 'dark' : 'light';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', next);
+  try{ localStorage.setItem('novari-theme', next); }catch(e){}
+}
+function Topbar() {
+  return (
+    <header className="topbar">
+      <div className="tb-search"><Icon name="search" /><input placeholder="Buscar…" aria-label="Buscar" /></div>
+      <div className="tb-sp"></div>
+      <button className="ib" onClick={toggleTheme} aria-label="Tema claro/escuro">
+        <svg className="ic theme-moon" viewBox="0 0 24 24"><use href="#i-moon"/></svg>
+        <svg className="ic theme-sun" viewBox="0 0 24 24"><use href="#i-sun"/></svg>
+      </button>
+      <button className="ib" onClick={() => firebase.auth().signOut()} aria-label="Sair" title="Sair"><Icon name="logout" /></button>
+      <button className="ib" aria-label="Notificações"><Icon name="bell" /><span className="dot"></span></button>
+      <button className="ib" aria-label="Ajuda"><Icon name="help" /></button>
+      <div className="tb-user">
+        <div className="tb-ava">NM</div>
+        <div><div className="un">Nicolas Monte</div><div className="ur">Administrador</div></div>
+      </div>
+    </header>
+  );
+}
+function Header() {
+  return (<React.Fragment><Sidebar /><Topbar /></React.Fragment>);
+}
+
+/* ── Dialog (padrão): não fecha ao clicar fora, para não perder o que foi digitado ── */
+function Dialog({title, sub, onClose, onSave, onDelete, saving, err, saveLabel, saveOff, wide, children}) {
+  return (
+    <div className="ov">
+      <div className={"dlg" + (wide ? " lg" : "")} role="dialog" aria-modal="true">
+        <div className="dlg-h">
+          <div>
+            <h2>{title}</h2>
+            {sub && <div style={{fontSize:12.5,color:'var(--muted)',marginTop:3}}>{sub}</div>}
+          </div>
+          <button className="x" onClick={onClose} aria-label="Fechar"><Icon name="x"/></button>
+        </div>
+        <div className="dlg-b">
+          {children}
+          {err && <p className="err" style={{marginTop:12}}>{err}</p>}
+        </div>
+        <div className="dlg-f">
+          <div>{onDelete && <button className="btn danger" onClick={onDelete} disabled={saving}><Icon name="trash"/> Excluir</button>}</div>
+          <div className="right">
+            <button className="btn" onClick={onClose}>Cancelar</button>
+            <button className="btn primary" onClick={onSave} disabled={saving || saveOff}>{saving ? 'Salvando…' : (saveLabel || 'Salvar')}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── useCollection hook ──────────────────── */
+function useCollection(name) {
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    if (!db) return;
+    const unsub = db.collection(name).onSnapshot(snap => {
+      setItems(snap.docs.map(d => ({id:d.id, ...d.data()})).filter(x => !x.excluido));
+      setLoading(false);
+    }, err => { setLoading(false); if (window.novariErroLeitura) window.novariErroLeitura(name, err); });
+    return unsub;
+  }, [name]);
+  return {items, loading};
+}
+
+/* ── Helpers de texto e dinheiro ─────────── */
+function norm(s) {
+  return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9.,/ ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+/* "285,00" · "1.234,56" · "R$ 0,55" · "0.55" → número (ou null se vazio/inválido) */
+function parseBR(v) {
+  if (v == null) return null;
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  let s = String(v).replace(/R\$/gi, '').replace(/\s/g, '');
+  if (!s) return null;
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+  const n = parseFloat(s);
+  return isFinite(n) ? n : null;
+}
+function money(n) {
+  if (n == null || !isFinite(n)) return '';
+  return Number(n).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+function numTxt(n) { return n == null || n === '' ? '' : String(n).replace('.', ','); }
+function dataBR(ts) {
+  try {
+    const d = ts && ts.toDate ? ts.toDate() : (ts ? new Date(ts) : null);
+    return d && !isNaN(d) ? d.toLocaleDateString('pt-BR') : '';
+  } catch (e) { return ''; }
+}
+function folhaDe(f, qtd) {
+  if (f.folha != null) return f.folha;
+  if (f.pacote != null && qtd > 0) return Math.round((f.pacote / qtd) * 100) / 100;
+  return null;
+}
+/* fornecedores com preço, já com a folha calculada quando faltar */
+function forns(p) {
+  return (p.fornecedores || []).map(f => ({nome: f.nome, pacote: f.pacote == null ? null : f.pacote, folha: folhaDe(f, p.qtdFls)}))
+    .filter(f => f.nome && (f.pacote != null || f.folha != null));
+}
+function menorFolha(p) {
+  const v = forns(p).map(f => f.folha).filter(x => x != null && x > 0);
+  return v.length ? Math.min(...v) : null;
+}
+function chaveItem(papel, gratura, qtd) { return norm(papel) + '|' + norm(gratura) + '|' + (qtd == null ? '' : qtd); }
+function ordemPapel(a, b) {
+  const c = norm(a.papel).localeCompare(norm(b.papel), 'pt-BR');
+  if (c) return c;
+  const ga = parseFloat(String(a.gratura).replace(',', '.')), gb = parseFloat(String(b.gratura).replace(',', '.'));
+  if (isFinite(ga) && isFinite(gb) && ga !== gb) return ga - gb;
+  return String(a.gratura || '').localeCompare(String(b.gratura || ''));
+}
+
+/* ── Janela: novo / editar preço ─────────── */
+const emptyForm = {papel:'', gratura:'', qtdFls:'', obs:'', fornecedores:[{nome:'', pacote:'', folha:''}]};
+
+function PrecoDialog({initial, nomesForn, onClose, onSaved}) {
+  const isEdit = !!(initial && initial.id);
+  const [form, setForm] = useState(() => initial && initial.id ? {
+    papel: initial.papel || '', gratura: initial.gratura || '', qtdFls: numTxt(initial.qtdFls), obs: initial.obs || '',
+    fornecedores: ((initial.fornecedores || []).length ? initial.fornecedores : [{}]).map(f => ({nome: f.nome || '', pacote: f.pacote == null ? '' : money(f.pacote), folha: f.folha == null ? '' : money(f.folha)})),
+  } : emptyForm);
+  const [saving, setSaving] = useState(false);
+  const [err, setErr] = useState('');
+  const set = (k, v) => setForm(f => ({...f, [k]: v}));
+  const setF = (i, k, v) => setForm(f => ({...f, fornecedores: f.fornecedores.map((x, j) => j === i ? {...x, [k]: v} : x)}));
+  const addF = () => setForm(f => ({...f, fornecedores: [...f.fornecedores, {nome:'', pacote:'', folha:''}]}));
+  const delF = i => setForm(f => ({...f, fornecedores: f.fornecedores.length > 1 ? f.fornecedores.filter((_, j) => j !== i) : [{nome:'', pacote:'', folha:''}]}));
+  const qtd = parseBR(form.qtdFls);
+
+  async function save() {
+    if (!form.papel.trim()) { setErr('Informe o papel / produto.'); return; }
+    const lista = [];
+    for (const f of form.fornecedores) {
+      const nome = f.nome.trim(), pac = parseBR(f.pacote), fol = parseBR(f.folha);
+      if (!nome && pac == null && fol == null) continue;
+      if (!nome) { setErr('Informe o nome do fornecedor em cada preço preenchido.'); return; }
+      if (pac == null && fol == null) { setErr('Informe o preço (pacote ou folha) de ' + nome + '.'); return; }
+      let folha = fol;
+      if (folha == null && pac != null && qtd > 0) folha = Math.round((pac / qtd) * 100) / 100;
+      lista.push({nome, pacote: pac, folha});
+    }
+    if (!lista.length) { setErr('Informe ao menos um fornecedor com preço.'); return; }
+    const nomes = lista.map(f => norm(f.nome));
+    if (new Set(nomes).size !== nomes.length) { setErr('Há um fornecedor repetido. Use uma linha por fornecedor.'); return; }
+    setErr(''); setSaving(true);
+    try {
+      const data = {
+        papel: form.papel.trim(), gratura: form.gratura.trim(), qtdFls: qtd, obs: form.obs.trim(),
+        fornecedores: lista, atualizadoEm: firebase.firestore.FieldValue.serverTimestamp(),
+      };
+      if (isEdit) await db.collection('precos').doc(initial.id).update(data);
+      else { data.criadoEm = firebase.firestore.FieldValue.serverTimestamp(); await db.collection('precos').add(data); }
+      onSaved(isEdit ? 'Preço atualizado.' : 'Preço cadastrado.');
+    } catch (e) {
+      console.error(e);
+      setErr('Não foi possível salvar. Tente novamente.');
+      setSaving(false);
+    }
+  }
+  async function remove() {
+    if (!(await confirmarLixeira('Este item da lista de preços'))) return;
+    setSaving(true);
+    try {
+      await db.collection('precos').doc(initial.id).update(lixeiraCampos());
+      onSaved('Item movido para a lixeira.');
+    } catch (e) {
+      console.error(e);
+      setErr('Não foi possível excluir. Tente novamente.');
+      setSaving(false);
+    }
+  }
+
+  const atual = isEdit ? dataBR(initial.atualizadoEm || initial.criadoEm) : '';
+  return (
+    <Dialog title={isEdit ? 'Editar preço' : 'Novo preço'} sub={atual ? 'Última atualização: ' + atual : ''}
+      onClose={onClose} onSave={save} onDelete={isEdit ? remove : null} saving={saving} err={err}>
+      <div className="form">
+        <div className="f"><label>Papel / produto</label>
+          <input className="inp" autoFocus value={form.papel} onChange={e => set('papel', e.target.value)} placeholder="Ex.: Couchê Brilho" /></div>
+        <div className="row2">
+          <div className="f"><label>Gratura</label>
+            <input className="inp" value={form.gratura} onChange={e => set('gratura', e.target.value)} placeholder="Ex.: 150" /></div>
+          <div className="f"><label>Qde de folhas (no pacote)</label>
+            <input className="inp" inputMode="numeric" value={form.qtdFls} onChange={e => set('qtdFls', e.target.value)} placeholder="Ex.: 250" /></div>
+        </div>
+        <div>
+          <div className="fsec-t">Preço por fornecedor</div>
+          <div className="frows">
+            {form.fornecedores.map((f, i) => {
+              const pac = parseBR(f.pacote);
+              const auto = (parseBR(f.folha) == null && pac != null && qtd > 0) ? money(pac / qtd) : '';
+              return (
+                <div className="frow" key={i}>
+                  <div className="f nm"><label>Fornecedor</label>
+                    <input className="inp" list="dl-forn" value={f.nome} onChange={e => setF(i, 'nome', e.target.value)} placeholder="Ex.: Rymo" /></div>
+                  <div className="f"><label>Pacote (R$)</label>
+                    <input className="inp" inputMode="decimal" value={f.pacote} onChange={e => setF(i, 'pacote', e.target.value)} placeholder="0,00" /></div>
+                  <div className="f"><label>Folha (R$)</label>
+                    <input className="inp" inputMode="decimal" value={f.folha} onChange={e => setF(i, 'folha', e.target.value)} placeholder={auto || '0,00'} /></div>
+                  <button type="button" className="x rm" onClick={() => delF(i)} aria-label="Remover fornecedor"><Icon name="trash"/></button>
+                </div>
+              );
+            })}
+          </div>
+          <datalist id="dl-forn">{nomesForn.map(n => <option key={n} value={n} />)}</datalist>
+          <button type="button" className="btn sm addrow" onClick={addF}><Icon name="plus"/> Adicionar fornecedor</button>
+          <div className="dica" style={{marginTop:8}}>Se deixar a folha em branco, ela é calculada: pacote ÷ qde de folhas.</div>
+        </div>
+        <div className="f"><label>Observações</label>
+          <textarea className="inp" rows="2" value={form.obs} onChange={e => set('obs', e.target.value)} placeholder="Opcional"></textarea></div>
+      </div>
+    </Dialog>
+  );
+}
+
+/* ── Janela: importar da planilha (colar do Excel) ── */
+/* Colunas, na ordem: [Item] · Papel · Gratura · Qde Fls · Pacote · Folha · Fornecedor — uma linha por preço.
+   A mesma linha pode vir repetida para outro fornecedor. */
+function lerPlanilha(texto) {
+  const linhas = String(texto || '').split(/\r?\n/).map(l => l.split('\t')).filter(c => c.some(x => x.trim()));
+  const saida = [], ignoradas = [];
+  linhas.forEach((c, idx) => {
+    c = c.map(x => x.trim());
+    if (/^(item|papel)$/i.test(c[0]) || /^papel$/i.test(c[1] || '')) return; // cabeçalho
+    if (c.length >= 7 && /^\d+$/.test(c[0])) c = c.slice(1);                  // coluna "Item"
+    const [papel, gratura, qtd, pacote, folha, forn] = c;
+    const q = parseBR(qtd), pac = parseBR(pacote), fol = parseBR(folha);
+    if (!papel || !forn || (pac == null && fol == null) || (pac === 0 && (fol == null || fol === 0)) ) { ignoradas.push(idx + 1); return; }
+    saida.push({papel, gratura: gratura || '', qtdFls: q, nome: forn, pacote: pac, folha: fol == null && pac != null && q > 0 ? Math.round((pac / q) * 100) / 100 : fol});
+  });
+  return {linhas: saida, ignoradas};
+}
+
+function ImportDialog({precos, onClose, onSaved}) {
+  const [texto, setTexto] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [err, setErr] = useState('');
+  const lido = useMemo(() => lerPlanilha(texto), [texto]);
+
+  /* agrupa por item e compara com o que já existe */
+  const plano = useMemo(() => {
+    const existentes = new Map(precos.map(p => [chaveItem(p.papel, p.gratura, p.qtdFls), p]));
+    const grupos = new Map();
+    lido.linhas.forEach(l => {
+      const k = chaveItem(l.papel, l.gratura, l.qtdFls);
+      if (!grupos.has(k)) grupos.set(k, {k, papel: l.papel, gratura: l.gratura, qtdFls: l.qtdFls, forn: []});
+      grupos.get(k).forn.push({nome: l.nome, pacote: l.pacote, folha: l.folha});
+    });
+    let novos = 0, atualizados = 0;
+    const lista = [...grupos.values()].map(g => {
+      const ex = existentes.get(g.k);
+      if (ex) atualizados++; else novos++;
+      return {...g, existente: ex || null};
+    });
+    return {lista, novos, atualizados};
+  }, [lido, precos]);
+
+  async function importar() {
+    if (!plano.lista.length) { setErr('Cole as linhas da planilha antes de importar.'); return; }
+    setErr(''); setSaving(true);
+    try {
+      const ts = firebase.firestore.FieldValue.serverTimestamp();
+      const lote = [];
+      plano.lista.forEach(g => {
+        if (g.existente) {
+          // mantém os fornecedores que já estavam; só troca/inclui os que vieram na planilha
+          const mapa = new Map((g.existente.fornecedores || []).map(f => [norm(f.nome), f]));
+          g.forn.forEach(f => mapa.set(norm(f.nome), {nome: f.nome, pacote: f.pacote, folha: f.folha}));
+          lote.push(db.collection('precos').doc(g.existente.id).update({fornecedores: [...mapa.values()], atualizadoEm: ts}));
+        } else {
+          lote.push(db.collection('precos').add({papel: g.papel, gratura: g.gratura, qtdFls: g.qtdFls, obs: '', fornecedores: g.forn, criadoEm: ts, atualizadoEm: ts}));
+        }
+      });
+      await Promise.all(lote);
+      onSaved('Importado: ' + plano.novos + ' novo(s) e ' + plano.atualizados + ' atualizado(s).');
+    } catch (e) {
+      console.error(e);
+      setErr('Não foi possível importar. Nada foi apagado; tente novamente.');
+      setSaving(false);
+    }
+  }
+
+  return (
+    <Dialog title="Importar da planilha" onClose={onClose} onSave={importar} saving={saving} err={err} wide
+      saveLabel={plano.lista.length ? 'Importar ' + plano.lista.length + ' item(ns)' : 'Importar'} saveOff={!plano.lista.length}>
+      <div className="form">
+        <div className="hint-i">
+          No Excel, selecione as linhas e copie (Ctrl+C); depois cole abaixo (Ctrl+V). Use as colunas
+          <b> Papel · Gratura · Qde Fls · Pacote · Folha · Fornecedor</b> (uma linha por preço; a coluna "Item" pode vir junto).
+          Para vários fornecedores no mesmo papel, repita a linha com o outro fornecedor.
+          Se o item já existir, só o preço daquele fornecedor é atualizado — nada é apagado.
+        </div>
+        <textarea className="inp" rows="7" value={texto} onChange={e => setTexto(e.target.value)}
+          placeholder={'Couchê Brilho\t150\t250\t250,00\t1,00\tRymo'} style={{fontFamily:'ui-monospace,Menlo,Consolas,monospace',fontSize:12.5}} />
+        {texto.trim() && (
+          <div>
+            <div className="imp-ok" style={{marginBottom:6}}>
+              {plano.lista.length} item(ns) lido(s): {plano.novos} novo(s), {plano.atualizados} já existente(s) (preço do fornecedor será atualizado)
+              {lido.ignoradas.length > 0 && <span style={{color:'var(--warn)',fontWeight:600}}> · {lido.ignoradas.length} linha(s) sem preço ou fornecedor foram ignoradas</span>}
+            </div>
+            <div className="imp-prev">
+              <table>
+                <thead><tr><th>Papel</th><th>Gratura</th><th>Qde</th><th>Fornecedor</th><th className="n">Pacote</th><th className="n">Folha</th><th>Situação</th></tr></thead>
+                <tbody>
+                  {plano.lista.flatMap(g => g.forn.map((f, i) => (
+                    <tr key={g.k + '|' + i}>
+                      <td>{g.papel}</td><td>{g.gratura}</td><td>{g.qtdFls == null ? '' : g.qtdFls}</td>
+                      <td>{f.nome}</td><td className="n">{money(f.pacote)}</td><td className="n">{money(f.folha)}</td>
+                      <td>{g.existente ? 'Atualiza' : 'Novo'}</td>
+                    </tr>
+                  )))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </div>
+    </Dialog>
+  );
+}
+
+/* ── App ─────────────────────────────────── */
+function App() {
+  const {items: precos, loading} = useCollection('precos');
+  const [busca, setBusca] = useState('');
+  const [fsel, setFsel] = useState([]);       // fornecedores marcados
+  const [ordem, setOrdem] = useState('papel');
+  const [editing, setEditing] = useState(null);
+  const [importando, setImportando] = useState(false);
+  const [aviso, setAviso] = useState('');
+  const buscaRef = useRef(null);
+
+  useEffect(() => { if (window.innerWidth > 760 && buscaRef.current) buscaRef.current.focus(); }, []);
+  useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(''), 3200); return () => clearTimeout(t); }, [aviso]);
+
+  /* fornecedores existentes, do mais usado para o menos usado */
+  const fornecedores = useMemo(() => {
+    const c = new Map();
+    precos.forEach(p => forns(p).forEach(f => { const k = f.nome; c.set(k, (c.get(k) || 0) + 1); }));
+    return [...c.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR')).map(([nome, n]) => ({nome, n}));
+  }, [precos]);
+
+  const lista = useMemo(() => {
+    const tokens = norm(busca).split(' ').filter(Boolean);
+    let r = precos.filter(p => {
+      const fs = forns(p);
+      if (fsel.length && !fsel.every(n => fs.some(f => f.nome === n))) return false;
+      if (!tokens.length) return true;
+      const texto = norm(p.papel) + ' ' + norm(p.gratura) + ' ' + fs.map(f => norm(f.nome)).join(' ');
+      const gr = norm(p.gratura);
+      return tokens.every(t => /^[\d.,]+$/.test(t) ? (gr === t || gr.startsWith(t) || norm(p.papel).split(' ').includes(t)) : texto.includes(t));
+    });
+    if (ordem === 'menor') r = [...r].sort((a, b) => (menorFolha(a) ?? 1e9) - (menorFolha(b) ?? 1e9) || ordemPapel(a, b));
+    else if (ordem === 'maior') r = [...r].sort((a, b) => (menorFolha(b) ?? -1) - (menorFolha(a) ?? -1) || ordemPapel(a, b));
+    else r = [...r].sort(ordemPapel);
+    return r;
+  }, [precos, busca, fsel, ordem]);
+
+  /* colunas de fornecedor: só os que aparecem no resultado (ou os marcados) */
+  const colunas = useMemo(() => {
+    const visiveis = new Set();
+    lista.forEach(p => forns(p).forEach(f => visiveis.add(f.nome)));
+    return fornecedores.map(f => f.nome).filter(n => fsel.length ? fsel.includes(n) : visiveis.has(n));
+  }, [lista, fornecedores, fsel]);
+
+  const toggleF = n => setFsel(s => s.includes(n) ? s.filter(x => x !== n) : [...s, n]);
+  const limpar = () => { setBusca(''); setFsel([]); if (buscaRef.current) buscaRef.current.focus(); };
+  const filtrando = !!busca.trim() || fsel.length > 0;
+  const exemplos = ['couchê 150', 'offset 75', 'adesivo', 'paraná'];
+
+  function fCell(p, nome) {
+    const f = forns(p).find(x => x.nome === nome);
+    const melhor = menorFolha(p);
+    const n = forns(p).filter(x => x.folha > 0).length;
+    const eh = f && n > 1 && f.folha > 0 && f.folha === melhor;
+    return {f, eh};
+  }
+
+  return (
+    <React.Fragment>
+      <Header />
+      <main className="wrap">
+        <div className="c-top">
+          <div className="page-h" style={{margin:0}}>
+            <h1>Busca de Preço</h1>
+            <p>Pesquise o papel e veja o preço de cada fornecedor.</p>
+          </div>
+          <div className="acts">
+            <button className="btn" onClick={() => setImportando(true)}><Icon name="plus"/> Importar da planilha</button>
+            <button className="btn primary" onClick={() => setEditing({})}><Icon name="plus"/> Novo preço</button>
+          </div>
+        </div>
+
+        <div className="sbox">
+          <Icon name="search" />
+          <input ref={buscaRef} value={busca} onChange={e => setBusca(e.target.value)}
+            placeholder="Buscar papel, gratura ou fornecedor (ex.: couchê 150, offset 75, rymo)" aria-label="Buscar preço" />
+          {filtrando && <button type="button" className="clear" onClick={limpar}>Limpar</button>}
+        </div>
+        {!busca.trim() && precos.length > 0 && (
+          <div className="dica">Exemplos:{exemplos.map(e => <button key={e} type="button" onClick={() => setBusca(e)}>{e}</button>)}</div>
+        )}
+
+        {fornecedores.length > 0 && (
+          <div className="fbar">
+            <span className="lab">Fornecedor</span>
+            <button type="button" className="chip" aria-pressed={fsel.length === 0} onClick={() => setFsel([])}>Todos</button>
+            {fornecedores.map(f => (
+              <button key={f.nome} type="button" className="chip" aria-pressed={fsel.includes(f.nome)} onClick={() => toggleF(f.nome)}>
+                {f.nome} <span className="n">{f.n}</span>
+              </button>
+            ))}
+            <span className="sp"></span>
+            <select value={ordem} onChange={e => setOrdem(e.target.value)} aria-label="Ordenar">
+              <option value="papel">Papel (A–Z)</option>
+              <option value="menor">Menor preço por folha</option>
+              <option value="maior">Maior preço por folha</option>
+            </select>
+          </div>
+        )}
+
+        {loading && <p className="loading">Carregando preços…</p>}
+        {!loading && precos.length === 0 && (
+          <div className="empty">
+            <b>Nenhum preço cadastrado ainda.</b><br/>Importe a sua planilha de preços ou cadastre o primeiro item.
+            <div className="acts">
+              <button className="btn" onClick={() => setImportando(true)}>Importar da planilha</button>
+              <button className="btn primary" onClick={() => setEditing({})}>Novo preço</button>
+            </div>
+          </div>
+        )}
+        {!loading && precos.length > 0 && (
+          <div className="total-line">
+            {filtrando
+              ? <>Mostrando <b>{lista.length}</b> de <b>{precos.length}</b> itens · </>
+              : <><b>{precos.length}</b> itens · </>}
+            <span style={{color:'var(--ok)',fontWeight:600}}>verde</span> = menor preço por folha. Clique em uma linha para editar.
+          </div>
+        )}
+        {!loading && precos.length > 0 && lista.length === 0 && (
+          <div className="empty">
+            Nada encontrado para <b>{busca.trim() || 'este filtro'}</b>.
+            <div className="acts">
+              <button className="btn" onClick={limpar}>Limpar busca</button>
+              <button className="btn primary" onClick={() => setEditing({papel: busca.trim()})}>Cadastrar este item</button>
+            </div>
+          </div>
+        )}
+
+        {lista.length > 0 && (
+          <React.Fragment>
+            <div className="tbl-box">
+              <table className="pt">
+                <thead>
+                  <tr className="g1">
+                    <th className="l" rowSpan="2" style={{verticalAlign:'bottom'}}>Papel</th>
+                    <th className="c" rowSpan="2" style={{verticalAlign:'bottom'}}>Gratura</th>
+                    <th className="r" rowSpan="2" style={{verticalAlign:'bottom'}}>Qde Fls</th>
+                    {colunas.map(n => <th key={n} colSpan="2" className="c gs">{n}</th>)}
+                  </tr>
+                  <tr className="g2">
+                    {colunas.map(n => <React.Fragment key={n}><th className="gs">Pacote</th><th>Folha</th></React.Fragment>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  <Paginado itens={lista} por={80} colSpan={3 + colunas.length * 2}>{p => (
+                    <tr key={p.id} onClick={() => setEditing(p)}>
+                      <td className="l papel">{p.papel}</td>
+                      <td className="c">{p.gratura || '—'}</td>
+                      <td>{p.qtdFls == null ? '—' : p.qtdFls}</td>
+                      {colunas.map(n => {
+                        const {f, eh} = fCell(p, n);
+                        return (
+                          <React.Fragment key={n}>
+                            <td className={"gs" + (eh ? " bestc" : "") + (f ? "" : " vazio")}>{f && f.pacote != null ? money(f.pacote) : '—'}</td>
+                            <td className={(eh ? "bestc" : "") + (f ? "" : " vazio")}>{f && f.folha != null ? (eh ? <span className="best">{money(f.folha)}</span> : money(f.folha)) : '—'}</td>
+                          </React.Fragment>
+                        );
+                      })}
+                    </tr>
+                  )}</Paginado>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="pcards">
+              <Paginado itens={lista} por={40}>{p => {
+                const fs = forns(p);
+                const melhor = menorFolha(p);
+                const mostrar = fsel.length ? fs.filter(f => fsel.includes(f.nome)) : fs;
+                return (
+                  <button key={p.id} type="button" className="pcard" onClick={() => setEditing(p)}>
+                    <h4>{p.papel}</h4>
+                    <div className="sub">{[p.gratura ? 'Gratura ' + p.gratura : '', p.qtdFls != null ? p.qtdFls + ' fls' : ''].filter(Boolean).join(' · ') || 'Sem gratura'}</div>
+                    {mostrar.map(f => (
+                      <div key={f.nome} className={"fl" + (fs.filter(x => x.folha > 0).length > 1 && f.folha > 0 && f.folha === melhor ? " b" : "")}>
+                        <span className="nm">{f.nome}</span>
+                        <span className="vl">{f.pacote != null ? 'Pacote R$ ' + money(f.pacote) + ' · ' : ''}Folha R$ {f.folha != null ? money(f.folha) : '—'}</span>
+                      </div>
+                    ))}
+                  </button>
+                );
+              }}</Paginado>
+            </div>
+          </React.Fragment>
+        )}
+
+        {editing !== null && (
+          <PrecoDialog initial={editing} nomesForn={fornecedores.map(f => f.nome)}
+            onClose={() => setEditing(null)} onSaved={m => { setEditing(null); setAviso(m); }} />
+        )}
+        {importando && (
+          <ImportDialog precos={precos} onClose={() => setImportando(false)} onSaved={m => { setImportando(false); setAviso(m); }} />
+        )}
+        {aviso && <div className="toast" role="status">{aviso}</div>}
+      </main>
+    </React.Fragment>
+  );
+}
+
+(function(){try{var t=localStorage.getItem('novari-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+ReactDOM.createRoot(document.getElementById('root')).render(<AuthGate><App /></AuthGate>);
+</script>
+</body>
+</html>
