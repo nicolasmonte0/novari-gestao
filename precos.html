@@ -455,7 +455,7 @@ function PrecoDialog({initial, nomesForn, onClose, onSaved}) {
         <div className="f"><label>Papel / produto</label>
           <input className="inp" autoFocus value={form.papel} onChange={e => set('papel', e.target.value)} placeholder="Ex.: Couchê Brilho" /></div>
         <div className="row2 keep">
-          <div className="f"><label>Gratura</label>
+          <div className="f"><label>Gramatura</label>
             <input className="inp" value={form.gratura} onChange={e => set('gratura', e.target.value)} placeholder="Ex.: 150" /></div>
           <div className="f"><label>Qde de folhas</label>
             <input className="inp" inputMode="numeric" value={form.qtdFls} onChange={e => set('qtdFls', e.target.value)} placeholder="Ex.: 250 por pacote" /></div>
@@ -491,7 +491,7 @@ function PrecoDialog({initial, nomesForn, onClose, onSaved}) {
 }
 
 /* ── Janela: importar da planilha (colar do Excel) ── */
-/* Colunas, na ordem: [Item] · Papel · Gratura · Qde Fls · Pacote · Folha · Fornecedor — uma linha por preço.
+/* Colunas, na ordem: [Item] · Papel · Gramatura · Qde Fls · Pacote · Folha · Fornecedor — uma linha por preço.
    A mesma linha pode vir repetida para outro fornecedor. */
 function lerPlanilha(texto) {
   const linhas = String(texto || '').split(/\r?\n/).map(l => l.split('\t')).filter(c => c.some(x => x.trim()));
@@ -563,7 +563,7 @@ function ImportDialog({precos, onClose, onSaved}) {
       <div className="form">
         <div className="hint-i">
           No Excel, selecione as linhas e copie (Ctrl+C); depois cole abaixo (Ctrl+V). Use as colunas
-          <b> Papel · Gratura · Qde Fls · Pacote · Folha · Fornecedor</b> (uma linha por preço; a coluna "Item" pode vir junto).
+          <b> Papel · Gramatura · Qde Fls · Pacote · Folha · Fornecedor</b> (uma linha por preço; a coluna "Item" pode vir junto).
           Para vários fornecedores no mesmo papel, repita a linha com o outro fornecedor.
           Se o item já existir, só o preço daquele fornecedor é atualizado — nada é apagado.
         </div>
@@ -577,7 +577,7 @@ function ImportDialog({precos, onClose, onSaved}) {
             </div>
             <div className="imp-prev">
               <table>
-                <thead><tr><th>Papel</th><th>Gratura</th><th>Qde</th><th>Fornecedor</th><th className="n">Pacote</th><th className="n">Folha</th><th>Situação</th></tr></thead>
+                <thead><tr><th>Papel</th><th>Gramatura</th><th>Qde</th><th>Fornecedor</th><th className="n">Pacote</th><th className="n">Folha</th><th>Situação</th></tr></thead>
                 <tbody>
                   {plano.lista.flatMap(g => g.forn.map((f, i) => (
                     <tr key={g.k + '|' + i}>
@@ -671,7 +671,7 @@ function App() {
         <div className="sbox">
           <Icon name="search" />
           <input ref={buscaRef} value={busca} onChange={e => setBusca(e.target.value)}
-            placeholder="Buscar papel, gratura ou fornecedor (ex.: couchê 150, offset 75, rymo)" aria-label="Buscar preço" />
+            placeholder="Buscar papel, gramatura ou fornecedor (ex.: couchê 150, offset 75, rymo)" aria-label="Buscar preço" />
           {filtrando && <button type="button" className="clear" onClick={limpar}>Limpar</button>}
         </div>
         {!busca.trim() && precos.length > 0 && (
@@ -731,7 +731,7 @@ function App() {
                 <thead>
                   <tr className="g1">
                     <th className="l" rowSpan="2" style={{verticalAlign:'bottom'}}>Papel</th>
-                    <th className="c" rowSpan="2" style={{verticalAlign:'bottom'}}>Gratura</th>
+                    <th className="c" rowSpan="2" style={{verticalAlign:'bottom'}}>Gramatura</th>
                     <th className="r" rowSpan="2" style={{verticalAlign:'bottom'}}>Qde Fls</th>
                     {colunas.map(n => <th key={n} colSpan="2" className="c gs">{n}</th>)}
                   </tr>
@@ -768,7 +768,7 @@ function App() {
                 return (
                   <button key={p.id} type="button" className="pcard" onClick={() => setEditing(p)}>
                     <h4>{p.papel}</h4>
-                    <div className="sub">{[p.gratura ? 'Gratura ' + p.gratura : '', p.qtdFls != null ? p.qtdFls + ' fls' : ''].filter(Boolean).join(' · ') || 'Sem gratura'}</div>
+                    <div className="sub">{[p.gratura ? 'Gramatura ' + p.gratura : '', p.qtdFls != null ? p.qtdFls + ' fls' : ''].filter(Boolean).join(' · ') || 'Sem gramatura'}</div>
                     {mostrar.map(f => (
                       <div key={f.nome} className={"fl" + (fs.filter(x => x.folha > 0).length > 1 && f.folha > 0 && f.folha === melhor ? " b" : "")}>
                         <span className="nm">{f.nome}</span>
