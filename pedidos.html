@@ -405,7 +405,7 @@ const DEFAULT_FIELDS = [
   { key:"numero",      label:"Nº do processo ou licitação", type:"text",     visible:true },
   { key:"quantidade",  label:"Quantidade",                  type:"number",   visible:true },
   { key:"valorUnit",   label:"Valor do produto (R$)",        type:"number",   visible:true },
-  { key:"valor",       label:"Valor da licitação (R$)",       type:"number",   visible:true },
+  { key:"valor",       label:"Valor total da proposta (R$)",  type:"number",   visible:true },
   { key:"custo",       label:"Custo de produção (R$)",        type:"number",   visible:true },
   { key:"frete",       label:"Frete (R$)",                    type:"number",   visible:true },
   { key:"despesas",    label:"Outras despesas (R$)",          type:"number",   visible:true },
@@ -700,7 +700,9 @@ function PedidosApp() {
     const unsub = db.collection("config").doc("fields").onSnapshot(
       doc => {
         if (doc.exists && Array.isArray(doc.data().list) && doc.data().list.length) {
-          setFieldsRaw(doc.data().list);
+          // Rótulo antigo padrão do campo "valor" passa a aparecer como o novo padrão (só em memória, sem gravar);
+          // se você tinha renomeado em ⚙️ → Campos, o seu nome continua.
+          setFieldsRaw(doc.data().list.map(f => f.key === "valor" && f.label === "Valor da licitação (R$)" ? { ...f, label: DEFAULT_FIELDS.find(d => d.key === "valor").label } : f));
         } else {
           setFieldsRaw(DEFAULT_FIELDS);
           // Sem gravação automática: os padrões ficam só em memória até o usuário salvar em "Campos".
@@ -1929,7 +1931,7 @@ function FormBody({ form, setForm }) {
   const itens = form.itens && form.itens.length ? form.itens : [itemNovo()];
   const soma = somaItens(itens);
 
-  // Altera a lista de itens. O "valor da licitação" acompanha a soma dos itens enquanto estiver
+  // Altera a lista de itens. O "valor total da proposta" acompanha a soma dos itens enquanto estiver
   // vazio ou igual à soma anterior; se você digitou outro valor, ele nunca é sobrescrito.
   function setItens(fn) {
     setForm(f => {
