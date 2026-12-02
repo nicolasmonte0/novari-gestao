@@ -166,6 +166,7 @@ select.inp{appearance:auto}
   <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
 </svg>
 
 <div id="root"></div>
@@ -236,6 +237,7 @@ const NAV_ITEMS = [
   {key:'administrativo', nome:'Administrativo', icon:'building', href:'administrativo.html'},
   {key:'estoque', nome:'Estoque', icon:'box', href:'estoque.html'},
   {key:'licitacao', nome:'Licitação', icon:'gavel', href:'licitacao.html'},
+  {key:'precos', nome:'Busca de Preço', icon:'tag', href:'precos.html'},
 ];
 function Sidebar() {
   return (
