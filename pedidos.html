@@ -181,6 +181,7 @@
 .ped-app .itens-prog.all{color:var(--ok)}
 .ped-app .itens-bar{display:flex;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
 .ped-app .itens-bar i{display:block;height:100%}
+.ped-app .itens-bar i.s-entregue{background:#0e7490}
 .ped-app .itens-bar i.s-pronto{background:var(--ok)}
 .ped-app .itens-bar i.s-confeccao{background:#7b5fd6}
 .ped-app .itens-bar i.s-chegou{background:var(--accent)}
@@ -203,14 +204,24 @@
 .ped-app .itd .sit.s-chegou{border-color:var(--accent);color:var(--accent);background:rgba(46,134,199,.12)}
 .ped-app .itd .sit.s-confeccao{border-color:#7b5fd6;color:#7b5fd6;background:rgba(123,95,214,.12)}
 .ped-app .itd .sit.s-pronto{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
+.ped-app .itd .sit.s-entregue{border-color:#0e7490;color:#0e7490;background:rgba(14,116,144,.12)}
 .ped-app .itd .rec{display:block;margin-top:2px;font-size:11.5px;font-weight:600}
 .ped-app .itd.s-transporte .rec{color:var(--warn)}
 .ped-app .itd.s-chegou .rec{color:var(--accent)}
 .ped-app .itd.s-confeccao .rec{color:#7b5fd6}
 .ped-app .itd.s-pronto .rec{color:var(--ok)}
+.ped-app .itd.s-entregue .rec{color:#0e7490}
 .ped-app .meta.sits{gap:3px 12px;margin-top:5px;font-size:12px}
 .ped-app .meta .sitc{display:inline-flex;align-items:center;gap:4px;font-weight:600;white-space:nowrap}
 .ped-app .meta .sitc.s-pronto,.ped-app .meta .sitc.s-pronto .ic{color:var(--ok)}
+.ped-app .meta .sitc.s-entregue,.ped-app .meta .sitc.s-entregue .ic{color:#0e7490}
+.ped-app .card.parte{border-style:dashed;border-color:var(--line-strong);background:color-mix(in srgb,var(--surface) 82%,var(--col))}
+.ped-app .pill-parte{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(123,95,214,.12);color:#7b5fd6}
+.ped-app .pill-parte.ent{background:rgba(14,116,144,.12);color:#0e7490}
+.ped-app .parte-info{margin-top:8px;padding:7px 9px;border-radius:7px;background:var(--col);font-size:12px;color:var(--ink-2);line-height:1.4}
+.ped-app .parte-info b{color:var(--ink)}
+.ped-app .partes-nota{margin-top:6px;font-size:12px;color:var(--ink-2);line-height:1.35}
+.ped-app .partes-nota b{font-weight:600;color:var(--ink)}
 .ped-app .meta .sitc.s-confeccao,.ped-app .meta .sitc.s-confeccao .ic{color:#7b5fd6}
 .ped-app .meta .sitc.s-chegou,.ped-app .meta .sitc.s-chegou .ic{color:var(--accent)}
 .ped-app .meta .sitc.s-transporte,.ped-app .meta .sitc.s-transporte .ic{color:var(--warn)}
@@ -554,15 +565,17 @@ function margem(o) { const v = Number(o.valor) || 0; return v > 0 ? (lucro(o) / 
    Financeiro e o app antigo seguirem funcionando. Pedido antigo (sem `itens`) é lido como 1 item. */
 function itemNovo() { return { descricao: "", quantidade: "", valorUnit: "" }; }
 /* Situação de cada item (andamento próprio, dentro do mesmo pedido): ausente = aguardando → "transporte" → "chegou" →
-   "confeccao" → "pronto". Cada passo grava a data (transporteEm / recebidoEm / confeccaoEm / prontoEm, AAAA-MM-DD).
+   "confeccao" → "pronto" → "entregue". Cada passo grava a data (transporteEm / recebidoEm / confeccaoEm / prontoEm /
+   entregueEm, AAAA-MM-DD).
    A cópia do item mantém essas marcas para não perdê-las quando o pedido é editado. */
-const SIT_ORDEM = ["", "transporte", "chegou", "confeccao", "pronto"];
+const SIT_ORDEM = ["", "transporte", "chegou", "confeccao", "pronto", "entregue"];
 const SIT_INFO = {
   "":        { nome: "Aguardando",    plural: "aguardando",    data: "" },
   transporte:{ nome: "Em transporte", plural: "em transporte", data: "transporteEm", txt: d => "Em transporte desde " + d, icon: "truck" },
   chegou:    { nome: "Chegou",        plural: "chegaram",      data: "recebidoEm",   txt: d => "Chegou em " + d,           icon: "tick" },
   confeccao: { nome: "Em confecção",  plural: "em confecção",  data: "confeccaoEm",  txt: d => "Em confecção desde " + d,  icon: "printer" },
   pronto:    { nome: "Pronto",        plural: "prontos",       data: "prontoEm",     txt: d => "Pronto em " + d,           icon: "check" },
+  entregue:  { nome: "Entregue",      plural: "entregues",     data: "entregueEm",   txt: d => "Entregue em " + d,         icon: "home" },
 };
 function sitItem(i) { const x = i && i.situacao; return SIT_ORDEM.indexOf(x) > 0 ? x : ""; }
 function itemCopia(i) {
@@ -571,15 +584,39 @@ function itemCopia(i) {
   if (sit) { r.situacao = sit; SIT_ORDEM.slice(1).forEach(k => { const f = SIT_INFO[k].data; if (i[f]) r[f] = i[f]; }); }
   return r;
 }
+const SIT_UM = { "": "aguardando", transporte: "em transporte", chegou: "chegou", confeccao: "em confecção", pronto: "pronto", entregue: "entregue" };
+function qtdSit(k, n) { return n + " " + (n === 1 ? SIT_UM[k] : SIT_INFO[k].plural); }
 function contaSit(o) {
   const l = Array.isArray(o.itens) ? o.itens : [];
-  const c = { total: l.length, aguardando: 0, transporte: 0, chegou: 0, confeccao: 0, pronto: 0 };
+  const c = { total: l.length, aguardando: 0, transporte: 0, chegou: 0, confeccao: 0, pronto: 0, entregue: 0 };
   l.forEach(i => { c[sitItem(i) || "aguardando"]++; });
   return c;
 }
 function resumoSit(c, todosTxt) {
+  if (c.total && c.entregue === c.total) return "Todos entregues";
   if (c.total && c.pronto === c.total) return todosTxt || "Todos prontos";
-  return ["pronto", "confeccao", "chegou", "transporte", "aguardando"].filter(k => c[k]).map(k => c[k] + " " + SIT_INFO[k === "aguardando" ? "" : k].plural).join(" · ");
+  return ["entregue", "pronto", "confeccao", "chegou", "transporte", "aguardando"].filter(k => c[k]).map(k => qtdSit(k === "aguardando" ? "" : k, c[k])).join(" · ");
+}
+/* Partes do pedido: itens que andaram À FRENTE da etapa do pedido aparecem também na coluna da etapa deles
+   (Em confecção / Pronto → etapa de confecção; Entregue → etapa "Entregue"). É só visual: o pedido continua com uma
+   única etapa, o valor fica nele e nenhuma regra de etapa, nota fiscal ou conta a receber é disparada pela parte. */
+function etapaConfeccao(stages) { return (stages || []).find(x => x.id === "confeccao") || (stages || []).find(x => /confec/i.test(x.label || "")) || null; }
+function etapaEntregue(stages) { return (stages || []).find(x => ehEntregue(x.id, stages)) || null; }
+function partesDoPedido(o, stages) {
+  if (qtdItens(o) < 2) return [];
+  const idxPed = (stages || []).findIndex(x => x.id === o.status);
+  if (idxPed < 0) return [];
+  const conf = etapaConfeccao(stages), ent = etapaEntregue(stages);
+  const alvo = { confeccao: conf, pronto: conf, entregue: ent };
+  const mapa = {};
+  o.itens.forEach((i, n) => {
+    const st = alvo[sitItem(i)];
+    if (!st) return;
+    const idx = stages.findIndex(x => x.id === st.id);
+    if (idx <= idxPed) return;
+    (mapa[st.id] = mapa[st.id] || { stage: st.id, label: st.label, entrega: st === ent, idxs: [] }).idxs.push(n);
+  });
+  return Object.values(mapa);
 }
 function hojeLocal() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function diaMes(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? m[3] + "/" + m[2] : ""; }
@@ -1019,7 +1056,7 @@ function PedidosApp() {
         final = lista;
         const c = contaSit({ itens: lista });
         const quais = n <= 3 ? nomes.join("; ") : n + " itens";
-        const acao = { transporte: "Item em transporte", chegou: "Item recebido", confeccao: "Item em confecção", pronto: "Item pronto" }[situacao] || "Situação do item desfeita";
+        const acao = { transporte: "Item em transporte", chegou: "Item recebido", confeccao: "Item em confecção", pronto: "Item pronto", entregue: "Item entregue" }[situacao] || "Situação do item desfeita";
         tx.update(ref, {
           itens: lista,
           historico: [...(d.historico || []), { data: new Date().toISOString(), acao, detalhes: quais + " · agora: " + resumoSit(c, "todos prontos") }],
@@ -1033,24 +1070,32 @@ function PedidosApp() {
       sugerirEtapa(o, situacao, final);
     } catch (e) { flash("Não foi possível atualizar: " + e.message, "err"); }
   }
-  // Só sugere (nunca move sozinho): 1º item em confecção com o pedido ainda numa etapa anterior; todos prontos.
+  // Só sugere (nunca move sozinho):
+  //  1) item entrou em confecção/pronto e o pedido ainda está antes da etapa de confecção → mover para a confecção;
+  //  2) todos os itens prontos (ou entregues) → avançar UM passo pelo mesmo caminho do botão do cartão (avancarPedido),
+  //     para valer a regra de nota fiscal na saída do Faturamento e a conta a receber ao chegar em "Entregue".
+  // "Agora não" fica lembrado para aquele pedido naquela etapa.
   function sugerirEtapa(o, situacao, lista) {
     if (!lista) return;
     const atual = orders.find(x => x.id === o.id) || o;
     const c = contaSit({ itens: lista });
     const idxAtual = stagesRaw.findIndex(x => x.id === atual.status);
-    const conf = stagesRaw.find(x => x.id === "confeccao") || stagesRaw.find(x => /confec/i.test(x.label || ""));
+    if (idxAtual < 0) return;
+    const conf = etapaConfeccao(stagesRaw);
     const idxConf = conf ? stagesRaw.findIndex(x => x.id === conf.id) : -1;
-    const chave = t => o.id + "|" + t;
-    if ((situacao === "confeccao" || situacao === "pronto") && idxConf >= 0 && idxAtual >= 0 && idxAtual < idxConf && !sugRecusadas.current.has(chave("conf"))) {
-      setSugestao({ tipo: "conf", pedidoId: o.id, titulo: "Mover o pedido para “" + conf.label + "”?",
+    const chave = t => o.id + "|" + t + "|" + atual.status;
+    if ((situacao === "confeccao" || situacao === "pronto") && idxConf >= 0 && idxAtual < idxConf && !sugRecusadas.current.has(chave("conf"))) {
+      setSugestao({ tipo: "conf", chave: chave("conf"), pedidoId: o.id, titulo: "Mover o pedido para “" + conf.label + "”?",
         texto: "Já há item em produção, mas o pedido ainda está em “" + stageLabel(atual.status, stagesRaw) + "”. Quer mover o pedido todo? Cada item continua com a situação dele.", alvo: conf.id });
       return;
     }
-    if (situacao === "pronto" && c.total && c.pronto === c.total && idxAtual >= 0 && !sugRecusadas.current.has(chave("prontos"))) {
+    const todosEnt = c.total && c.entregue === c.total;
+    const todosProntos = c.total && c.pronto + c.entregue === c.total;
+    if ((situacao === "pronto" || situacao === "entregue") && todosProntos && !sugRecusadas.current.has(chave("prox"))) {
       const st = stagesFlow.find(x => x.id === atual.status);
       const st2 = st && stageDoCard(atual, st);
-      if (st2 && st2.next) setSugestao({ tipo: "prox", pedidoId: o.id, titulo: "Todos os itens estão prontos",
+      if (st2 && st2.next) setSugestao({ tipo: "prox", chave: chave("prox"), pedidoId: o.id,
+        titulo: todosEnt ? "Todos os itens foram entregues" : "Todos os itens estão prontos",
         texto: "Avançar o pedido de “" + stageLabel(atual.status, stagesRaw) + "” para “" + stageLabel(st2.next, stagesRaw) + "”?" });
     }
   }
@@ -1189,6 +1234,9 @@ function PedidosApp() {
   };
   const counts = {};
   stagesRaw.forEach(s => { counts[s.id] = orders.filter(o => o.status === s.id).length; });
+  // Partes adiantadas (só visual; não entram em contagem de pedidos nem em valores)
+  const partesTodas = orders.flatMap(o => partesDoPedido(o, stagesRaw).map(p => ({ ...p, o })));
+  const partesVis = partesTodas.filter(p => visible.some(o => o.id === p.o.id));
   const lateCount = orders.filter(isOverdue).length;
   const shown = stagesRaw.filter(s => fStage === "todos" || fStage === s.id).reduce((n, s) => n + stageList(s.id).filter(o => nfFiltroOk(o, fNf)).length, 0);
   const detailOrder = detailId ? orders.find(o => o.id === detailId) : null;
@@ -1213,6 +1261,7 @@ function PedidosApp() {
   const moduleOrderCount = (mod) => orders.filter(o => mod.match(o.status, stagesRaw)).length;
   const moduleOrderVal = (mod) => sumVal(orders.filter(o => mod.match(o.status, stagesRaw)));
   const moduleLateCount = (mod) => orders.filter(o => mod.match(o.status, stagesRaw) && isOverdue(o)).length;
+  const modulePartes = (mod) => partesTodas.filter(p => mod.match(p.stage, stagesRaw)).length;
   const unmatchedStages = getUnmatchedStages(stagesRaw);
   const orphanOrders = stagesLoaded ? orders.filter(o => o.status && !stagesRaw.some(s => s.id === o.status)) : [];
   const unmatchedCount = orders.filter(o => unmatchedStages.some(s => s.id === o.status)).length;
@@ -1285,6 +1334,7 @@ function PedidosApp() {
                   <h3>{m.nome}</h3>
                   <p>{m.desc}</p>
                   {val > 0 && <div className="mod-val">{formatBRL(val)}</div>}
+                  {modulePartes(m) > 0 && <div style={{marginTop:4,fontSize:12,color:"var(--ink-2)",fontWeight:600}}>+ {modulePartes(m)} {modulePartes(m) === 1 ? "parte de pedido" : "partes de pedidos"}</div>}
                   {late > 0 && <div style={{marginTop:4,fontSize:12,color:"var(--alert)",fontWeight:600}}><Ic n="alert" style={{width:12,height:12,verticalAlign:-2,marginRight:4}} />{late} {late === 1 ? "atrasado" : "atrasados"}</div>}
                 </button>
               );
@@ -1322,6 +1372,10 @@ function PedidosApp() {
               </div>}
               <div className="stat"><span className="n">{(view === "outros" ? unmatchedStages : viewStages).reduce((n,s) => n + (counts[s.id]||0), 0)}</span><span className="t">pedidos</span></div>
               <div className="stat"><span className="n">{formatBRL(sumVal(orders.filter(o => (view === "outros" ? unmatchedStages : viewStages).some(s => s.id === o.status))))}</span><span className="t">em carteira</span></div>
+              {(() => {
+                const np = partesTodas.filter(p => (view === "outros" ? unmatchedStages : viewStages).some(s => s.id === p.stage)).length;
+                return np > 0 && <div className="stat"><span className="n">{np}</span><span className="t">{np === 1 ? "parte de pedido" : "partes de pedidos"}</span></div>;
+              })()}
               {(() => {
                 const modLate = orders.filter(o => (view === "outros" ? unmatchedStages : viewStages).some(s => s.id === o.status) && isOverdue(o)).length;
                 return modLate > 0
@@ -1406,6 +1460,7 @@ function PedidosApp() {
           <div className="board">
             {(view === "outros" ? stagesFlow.filter(s => unmatchedStages.some(u => u.id === s.id)) : viewStagesFlow).filter(s => fStage === "todos" || fStage === s.id).map(s => {
               const list = stageList(s.id).filter(o => nfFiltroOk(o, fNf));
+              const partes = partesVis.filter(p => p.stage === s.id && nfFiltroOk(p.o, fNf));
               const v = sumVal(list);
               return (
                 <section className="col" key={s.id}>
@@ -1413,12 +1468,13 @@ function PedidosApp() {
                     <Ic n={s.icon} /><h2>{s.label}</h2><span className="badge">{list.length}</span>
                     {v > 0 && <span className="sum">{formatBRL(v)}</span>}
                   </div>
-                  {list.length === 0 && <p className="empty">Nenhum pedido nesta etapa.</p>}
+                  {list.length === 0 && partes.length === 0 && <p className="empty">Nenhum pedido nesta etapa.</p>}
                   <Paginado itens={list} por={40}>{o => (
                     <OrderCard key={o.id} o={o} stage={stageDoCard(o, s)} nfAct={(view === "faturamento" || view === "logistica") ? nfAcoes(o) : null}
                       onOpen={() => openDetail(o)} onEdit={() => openEdit(o)} onDel={() => setConfirmDel(o.id)}
                       onNext={() => avancarPedido(o, stageDoCard(o, s))} onPrev={() => s.prev && moveTo(o, s.prev)} />
                   )}</Paginado>
+                  {partes.map(p => <ParteCard key={p.o.id + "|" + p.stage} o={p.o} parte={p} onOpen={() => openDetail(p.o)} />)}
                 </section>
               );
             })}
@@ -1474,7 +1530,7 @@ function PedidosApp() {
 
       {sugestao && (() => {
         const ped = orders.find(x => x.id === sugestao.pedidoId);
-        const fechar = recusar => { if (recusar) sugRecusadas.current.add(sugestao.pedidoId + "|" + (sugestao.tipo === "conf" ? "conf" : "prontos")); setSugestao(null); };
+        const fechar = recusar => { if (recusar) sugRecusadas.current.add(sugestao.chave); setSugestao(null); };
         return (
           <Overlay onClose={() => fechar(true)}>
             <div className="dlg sm" role="alertdialog" aria-modal="true" aria-label={sugestao.titulo}>
@@ -1484,7 +1540,7 @@ function PedidosApp() {
                 <button className="btn" onClick={() => fechar(true)}>Agora não</button>
                 <button className="btn primary" onClick={() => {
                   setSugestao(null);
-                  if (!ped) return;
+                  if (!ped || !sugestao.chave.endsWith("|" + ped.status)) { flash("O pedido mudou de etapa em outra tela. Nada foi alterado.", "err"); return; }
                   if (sugestao.tipo === "conf") moveTo(ped, sugestao.alvo);
                   else { const st = stagesFlow.find(x => x.id === ped.status); if (st) avancarPedido(ped, stageDoCard(ped, st)); }
                 }}>{sugestao.tipo === "conf" ? "Mover o pedido" : "Avançar o pedido"}</button>
@@ -1513,6 +1569,38 @@ function PedidosApp() {
 }
 
 /* ---------- Cartão do pedido ---------- */
+// Cartão de "parte do pedido": itens que andaram à frente da etapa do pedido. Só abre o pedido; não move etapa,
+// não edita, não exclui e não soma valor (o valor continua no cartão do pedido, na etapa dele).
+function ParteCard({ o, parte, onOpen }) {
+  const stagesCtx = useStages();
+  const itens = parte.idxs.map(n => o.itens[n]);
+  const c = contaSit({ itens });
+  const datas = parte.entrega ? itens.map(i => i.entregueEm).filter(Boolean).sort() : [];
+  const quando = datas.length ? (datas[0] === datas[datas.length - 1] ? diaMes(datas[0]) : diaMes(datas[0]) + " a " + diaMes(datas[datas.length - 1])) : "";
+  const resto = o.itens.length - itens.length;
+  return (
+    <article className="card parte" onClick={onOpen} tabIndex={0} aria-label={"Parte do pedido " + (o.numero || o.id) + " — " + o.cliente}
+      onKeyDown={e => { if (e.key === "Enter" && e.target === e.currentTarget) onOpen(); }}>
+      <div className="c-top">
+        <span className="num">{o.numero || o.id}</span>
+        <span className={"pill-parte" + (parte.entrega ? " ent" : "")}>{parte.entrega ? "Entrega parcial" : "Parte do pedido"}</span>
+      </div>
+      <h3>{o.cliente}</h3>
+      <p className="desc">{tidy(itens.map(i => i.descricao).join("; "))}</p>
+      <div className="meta"><span><Ic n="package" />{itens.length} de {o.itens.length} itens</span></div>
+      <div className="meta sits">
+        {["entregue", "pronto", "confeccao"].filter(k => c[k]).map(k => (
+          <span key={k} className={"sitc s-" + k}><Ic n={SIT_INFO[k].icon} />{qtdSit(k, c[k])}</span>
+        ))}
+      </div>
+      <div className="parte-info">
+        {parte.entrega && quando && <><b>Entregues em {quando}.</b> </>}
+        Os outros {resto} {resto === 1 ? "item continua" : "itens continuam"} com o pedido, que está em <b>{stageLabel(o.status, stagesCtx)}</b>. O valor fica lá.
+      </div>
+      <div className="c-act"><button className="btn sm" onClick={e => { e.stopPropagation(); onOpen(); }}>Abrir pedido</button></div>
+    </article>
+  );
+}
 function OrderCard({ o, stage, onOpen, onEdit, onDel, onNext, onPrev, nfAct }) {
   const fields = useFields();
   const stagesCtx = useStages();
@@ -1544,14 +1632,22 @@ function OrderCard({ o, stage, onOpen, onEdit, onDel, onNext, onPrev, nfAct }) {
       {qtdItens(o) > 1 && (() => {
         const c = contaSit(o);
         if (c.aguardando === c.total) return null;
+        const partes = partesDoPedido(o, stagesCtx);
         return (
-          <div className="meta sits">
-            {c.pronto === c.total
-              ? <span className="sitc s-pronto"><Ic n="check" />Todos os itens prontos</span>
-              : ["pronto", "confeccao", "chegou", "transporte"].filter(k => c[k]).map(k => (
-                <span key={k} className={"sitc s-" + k}><Ic n={SIT_INFO[k].icon} />{c[k]} {SIT_INFO[k].plural}</span>
-              ))}
-          </div>
+          <>
+            <div className="meta sits">
+              {c.entregue === c.total
+                ? <span className="sitc s-entregue"><Ic n="home" />Todos os itens entregues</span>
+                : c.pronto === c.total
+                ? <span className="sitc s-pronto"><Ic n="check" />Todos os itens prontos</span>
+                : ["entregue", "pronto", "confeccao", "chegou", "transporte"].filter(k => c[k]).map(k => (
+                  <span key={k} className={"sitc s-" + k}><Ic n={SIT_INFO[k].icon} />{qtdSit(k, c[k])}</span>
+                ))}
+            </div>
+            {partes.length > 0 && (
+              <div className="partes-nota">Parte já adiantada: {partes.map((p, k) => <span key={p.stage}>{k > 0 ? " · " : ""}<b>{p.idxs.length} {p.idxs.length === 1 ? "item" : "itens"}</b> em “{p.label}”</span>)}</div>
+            )}
+          </>
         );
       })()}
       {hasCusto(o) && (
@@ -1641,15 +1737,15 @@ function DetailPanel({ o, onClose, onEdit, onDelete, onNf, onItens }) {
               const idx = f => o.itens.map((i, n) => (f(SIT_ORDEM.indexOf(sitItem(i))) ? n : -1)).filter(n => n >= 0);
               const fl = filtroIt !== "todos" && marcados === 0 ? "todos" : filtroIt;
               const mostra = i => fl === "todos" || (fl === "aguardando" ? !sitItem(i) : sitItem(i) === fl);
-              const chips = [["todos", "Todos", total], ["aguardando", "Aguardando", c.aguardando], ...SIT_ORDEM.slice(1).map(k => [k, k === "chegou" ? "Chegaram" : k === "pronto" ? "Prontos" : SIT_INFO[k].nome, c[k]])];
+              const chips = [["todos", "Todos", total], ["aguardando", "Aguardando", c.aguardando], ...SIT_ORDEM.slice(1).map(k => [k, k === "chegou" ? "Chegaram" : k === "pronto" ? "Prontos" : k === "entregue" ? "Entregues" : SIT_INFO[k].nome, c[k]])];
               return (
                 <div className="itens-det">
                   <div className="itens-top">
                     <div className="itens-det-t">Itens do pedido <span>{total}</span></div>
-                    <div className={"itens-prog" + (c.pronto === total ? " all" : "")}>{marcados ? resumoSit(c) : ""}</div>
+                    <div className={"itens-prog" + (c.pronto + c.entregue === total ? " all" : "")}>{marcados ? resumoSit(c) : ""}</div>
                   </div>
                   <div className="itens-bar" aria-hidden="true">
-                    {["pronto", "confeccao", "chegou", "transporte"].map(k => <i key={k} className={"s-" + k} style={{ width: (c[k] / total * 100) + "%" }}></i>)}
+                    {["entregue", "pronto", "confeccao", "chegou", "transporte"].map(k => <i key={k} className={"s-" + k} style={{ width: (c[k] / total * 100) + "%" }}></i>)}
                   </div>
                   <div className="itens-acts">
                     <select aria-label="Aplicar a todos os itens" disabled={busy} value="" onChange={e => { const v = e.target.value; if (v) mudaItens(idx(r => r < SIT_ORDEM.indexOf(v)), v); }}>
