@@ -175,33 +175,52 @@
 .ped-app .itens-det{margin:4px 0 12px;border:1px solid var(--line);border-radius:9px;background:var(--col);padding:4px 12px}
 .ped-app .itens-det-t{padding:8px 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .ped-app .itens-det-t span{margin-left:6px;letter-spacing:0}
-.ped-app .itd{display:grid;grid-template-columns:30px 20px minmax(0,1fr) auto auto;gap:4px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;align-items:start}
-.ped-app .itd.ok .d{color:var(--ink)}
-.ped-app .itd .ck{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:transparent;display:grid;place-items:center;cursor:pointer;padding:0;margin-top:-3px}
-.ped-app .itd .ck:hover{border-color:var(--ok);color:var(--ok)}
-.ped-app .itd .ck .ic{width:15px;height:15px;stroke-width:2.6}
-.ped-app .itd.ok .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.ped-app .itd{display:grid;grid-template-columns:62px 20px minmax(0,1fr) auto auto;gap:4px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;align-items:start}
+.ped-app .itd .bts{display:flex;gap:4px;margin-top:-3px}
+.ped-app .itd .ck{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--line-strong);display:grid;place-items:center;cursor:pointer;padding:0}
+.ped-app .itd .ck .ic{width:15px;height:15px;stroke-width:2.2}
+.ped-app .itd .ck .lb{display:none;font-size:12px;font-weight:600;color:var(--ink-2)}
+.ped-app .itd .ck[aria-pressed="true"] .lb{color:#fff}
+.ped-app .itd .ck.tr:hover{border-color:var(--warn);color:var(--warn)}
+.ped-app .itd .ck.ch:hover{border-color:var(--ok);color:var(--ok)}
+.ped-app .itd .ck.ch .ic{stroke-width:2.6}
+.ped-app .itd .ck.tr[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:#fff}
+.ped-app .itd .ck.ch[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
 .ped-app .itd .ck[disabled]{opacity:.5;cursor:default}
-.ped-app .itd .rec{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--ok)}
-.ped-app .itd.pend .rec{color:var(--muted);font-weight:500}
+.ped-app .itd .rec{display:block;margin-top:2px;font-size:11.5px;font-weight:600}
+.ped-app .itd.ok .rec{color:var(--ok)}
+.ped-app .itd.tr .rec{color:var(--warn)}
+.ped-app .itd .rec.ant{color:var(--muted);font-weight:500}
 .ped-app .itens-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0 2px}
 .ped-app .itens-top .itens-det-t{padding:0}
 .ped-app .itens-prog{font-size:12.5px;font-weight:700;color:var(--ink-2)}
 .ped-app .itens-prog.all{color:var(--ok)}
+.ped-app .itens-bar{display:flex}
+.ped-app .itens-bar i.t{background:var(--warn);border-radius:0}
+.ped-app .itens-flt{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 8px}
+.ped-app .itens-flt button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);border-radius:99px;height:26px;padding:0 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.ped-app .itens-flt button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .ped-app .itens-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
-.ped-app .itens-bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.ped-app .itens-bar i{display:block;height:100%;background:var(--ok)}
 .ped-app .itens-acts{display:flex;gap:14px;flex-wrap:wrap;padding:2px 0 8px}
 .ped-app .itens-acts button{border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);cursor:pointer}
 .ped-app .itens-acts button[disabled]{opacity:.5;cursor:default}
 @media (max-width:560px){
-  .ped-app .itd{grid-template-columns:30px 16px minmax(0,1fr) auto;gap:2px 8px}
-  .ped-app .itd .q{grid-column:3 / -1;grid-row:2;font-size:12px;white-space:normal}
-  .ped-app .itd .v{grid-column:4;grid-row:1;min-width:0;white-space:nowrap}
-  .ped-app .itd .ck{margin-top:0}
+  .ped-app .itd{grid-template-columns:16px minmax(0,1fr) auto;gap:2px 8px}
+  .ped-app .itd .n{grid-column:1;grid-row:1}
+  .ped-app .itd .d{grid-column:2;grid-row:1}
+  .ped-app .itd .v{grid-column:3;grid-row:1;min-width:0;white-space:nowrap}
+  .ped-app .itd .q{grid-column:2 / -1;grid-row:2;font-size:12px;white-space:normal}
+  .ped-app .itd .bts{grid-column:2 / -1;grid-row:3;margin:4px 0 2px}
+  .ped-app .itd .ck{width:auto;height:30px;border-radius:99px;padding:0 11px 0 9px;gap:5px;display:inline-flex;align-items:center}
+  .ped-app .itd .ck .lb{display:inline}
   .ped-app .itens-det{padding:4px 10px}
+}
 }
 .ped-app .meta .chegou{color:var(--ok);font-weight:600}
 .ped-app .meta .chegou .ic{color:var(--ok)}
+.ped-app .meta .transp{color:var(--warn);font-weight:600}
+.ped-app .meta .transp .ic{color:var(--warn)}
 .ped-app .itd .n{color:var(--muted);font-weight:600}
 .ped-app .itd .d{overflow-wrap:anywhere}
 .ped-app .itd .q{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -538,13 +557,20 @@ function margem(o) { const v = Number(o.valor) || 0; return v > 0 ? (lucro(o) / 
    (descricao, quantidade, valorUnit) continuam gravados como RESUMO dos itens, para cartões, planilha,
    Financeiro e o app antigo seguirem funcionando. Pedido antigo (sem `itens`) é lido como 1 item. */
 function itemNovo() { return { descricao: "", quantidade: "", valorUnit: "" }; }
-/* Cópia de um item mantendo a marca de recebimento (recebido / recebidoEm), para não perdê-la ao editar o pedido. */
+/* Situação de cada item: ausente = aguardando; "transporte" = já saiu do fornecedor; "chegou" = recebido.
+   Datas em transporteEm / recebidoEm (AAAA-MM-DD). A cópia mantém essas marcas para não perdê-las ao editar o pedido. */
+function sitItem(i) { return i && (i.situacao === "chegou" || i.situacao === "transporte") ? i.situacao : ""; }
 function itemCopia(i) {
   const r = { descricao: i.descricao || "", quantidade: i.quantidade == null ? "" : i.quantidade, valorUnit: i.valorUnit == null ? "" : i.valorUnit };
-  if (i.recebido) { r.recebido = true; if (i.recebidoEm) r.recebidoEm = i.recebidoEm; }
+  const sit = sitItem(i);
+  if (sit) { r.situacao = sit; if (i.transporteEm) r.transporteEm = i.transporteEm; if (sit === "chegou" && i.recebidoEm) r.recebidoEm = i.recebidoEm; }
   return r;
 }
-function qtdRecebidos(o) { return Array.isArray(o.itens) ? o.itens.filter(i => i && i.recebido).length : 0; }
+function contaSit(o) {
+  const l = Array.isArray(o.itens) ? o.itens : []; let c = 0, t = 0;
+  l.forEach(i => { const x = sitItem(i); if (x === "chegou") c++; else if (x === "transporte") t++; });
+  return { total: l.length, chegou: c, transporte: t, aguardando: l.length - c - t };
+}
 function hojeLocal() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function diaMes(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? m[3] + "/" + m[2] : ""; }
 function itensDoPedido(o) {
@@ -944,9 +970,9 @@ function PedidosApp() {
       return null;
     }
   }
-  // Marca / desmarca que itens do pedido já chegaram. Lê o pedido do banco e grava só a lista de itens e o histórico,
-  // numa transação, para não sobrescrever o que mudou em outra tela.
-  async function marcarItens(o, indices, marcado) {
+  // Muda a situação de itens do pedido: "transporte", "chegou" ou "" (volta a aguardando). Lê o pedido do banco e grava só
+  // a lista de itens e o histórico, numa transação, para não sobrescrever o que mudou em outra tela.
+  async function marcarItens(o, indices, situacao) {
     const ref = db.collection(COL).doc(o.id);
     const quem = ((firebase.auth().currentUser || {}).email) || "";
     const hoje = hojeLocal();
@@ -967,20 +993,25 @@ function PedidosApp() {
         const nomes = [];
         indices.forEach(k => {
           const it = lista[k];
-          if (marcado && !it.recebido) { it.recebido = true; it.recebidoEm = hoje; n++; nomes.push(String(it.descricao || "").trim()); }
-          else if (!marcado && it.recebido) { delete it.recebido; delete it.recebidoEm; n++; nomes.push(String(it.descricao || "").trim()); }
+          if (sitItem(it) === (situacao || "")) return;
+          if (!situacao) { delete it.situacao; delete it.transporteEm; delete it.recebidoEm; }
+          else if (situacao === "transporte") { it.situacao = "transporte"; it.transporteEm = hoje; delete it.recebidoEm; }
+          else { it.situacao = "chegou"; it.recebidoEm = hoje; }
+          n++; nomes.push(String(it.descricao || "").trim());
         });
         if (!n) return;
-        const rec = lista.filter(i => i.recebido).length;
+        const c = contaSit({ itens: lista });
         const quais = n <= 3 ? nomes.join("; ") : n + " itens";
-        const acao = marcado ? "Item recebido" : "Recebimento desfeito";
+        const acao = situacao === "chegou" ? "Item recebido" : situacao === "transporte" ? "Item em transporte" : "Situação do item desfeita";
         tx.update(ref, {
           itens: lista,
-          historico: [...(d.historico || []), { data: new Date().toISOString(), acao, detalhes: quais + " · já chegaram " + rec + " de " + lista.length }],
+          historico: [...(d.historico || []), { data: new Date().toISOString(), acao, detalhes: quais + " · agora: " + c.chegou + " chegaram, " + c.transporte + " em transporte, " + c.aguardando + " aguardando" }],
           alteradoPor: quem, alteradoEm: firebase.firestore.FieldValue.serverTimestamp(),
         });
       });
-      if (n) flash(marcado ? (n === 1 ? "Item marcado como chegou." : n + " itens marcados como chegaram.") : (n === 1 ? "Marca de chegada removida." : "Marcas de chegada removidas."));
+      if (n) flash(situacao === "chegou" ? (n === 1 ? "Item marcado como chegou." : n + " itens marcados como chegaram.")
+        : situacao === "transporte" ? (n === 1 ? "Item marcado em transporte." : n + " itens marcados em transporte.")
+        : (n === 1 ? "Marca do item removida." : "Marcas removidas."));
     } catch (e) { flash("Não foi possível atualizar: " + e.message, "err"); }
   }
   async function moveTo(o, to) {
@@ -1381,7 +1412,7 @@ function PedidosApp() {
 
       {modal === "detail" && detailOrder && (
         <Overlay onClose={() => setModal(null)}>
-          <DetailPanel o={detailOrder} onClose={() => setModal(null)} onEdit={() => openEdit(detailOrder)} onDelete={() => setConfirmDel(detailOrder.id)} onNf={() => nfAbrir(detailOrder, "todas")} onItens={(idx, marcado) => marcarItens(detailOrder, idx, marcado)} />
+          <DetailPanel o={detailOrder} onClose={() => setModal(null)} onEdit={() => openEdit(detailOrder)} onDelete={() => setConfirmDel(detailOrder.id)} onNf={() => nfAbrir(detailOrder, "todas")} onItens={(idx, sit) => marcarItens(detailOrder, idx, sit)} />
         </Overlay>
       )}
 
@@ -1444,11 +1475,25 @@ function OrderCard({ o, stage, onOpen, onEdit, onDel, onNext, onPrev, nfAct }) {
       {(o.quantidade || o.valor) && (
         <div className="meta">
           {qtdItens(o) > 1
-            ? <span><Ic n="package" />{qtdItens(o)} itens{qtdRecebidos(o) > 0 && <b className="chegou"> · {qtdRecebidos(o) === qtdItens(o) ? "todos chegaram" : qtdRecebidos(o) + " chegaram"}</b>}</span>
+            ? <span><Ic n="package" />{qtdItens(o)} itens</span>
             : o.quantidade && <span><Ic n="package" />{Number(o.quantidade).toLocaleString("pt-BR")} un.</span>}
           {o.valor && <span className="money">{formatBRL(o.valor)}</span>}
         </div>
       )}
+      {qtdItens(o) > 1 && (() => {
+        const c = contaSit(o);
+        if (!c.chegou && !c.transporte) return null;
+        return (
+          <div className="meta">
+            {c.chegou === c.total
+              ? <span className="chegou"><Ic n="check" />Todos os itens chegaram</span>
+              : <>
+                {c.chegou > 0 && <span className="chegou"><Ic n="check" />{c.chegou} chegaram</span>}
+                {c.transporte > 0 && <span className="transp"><Ic n="truck" />{c.transporte} em transporte</span>}
+              </>}
+          </div>
+        );
+      })()}
       {hasCusto(o) && (
         <div className="meta">
           <span style={{ color: lucro(o) < 0 ? "var(--alert)" : "var(--ok)", fontWeight: 600 }}>
@@ -1486,9 +1531,9 @@ function OrderCard({ o, stage, onOpen, onEdit, onDel, onNext, onPrev, nfAct }) {
 /* ---------- Detalhes ---------- */
 function DetailPanel({ o, onClose, onEdit, onDelete, onNf, onItens }) {
   const [tab, setTab] = useState("info");
-  const [soFalta, setSoFalta] = useState(false);
+  const [filtroIt, setFiltroIt] = useState("todos");
   const [busy, setBusy] = useState(false);
-  async function mudaItens(idx, marcado) { if (busy) return; setBusy(true); try { await onItens(idx, marcado); } finally { setBusy(false); } }
+  async function mudaItens(idx, sit) { if (busy) return; setBusy(true); try { await onItens(idx, sit); } finally { setBusy(false); } }
   const stages = useStages();
   const fields = useFields();
   const pr = PRIORITIES.find(p => p.id === o.prioridade);
@@ -1532,29 +1577,47 @@ function DetailPanel({ o, onClose, onEdit, onDelete, onNf, onItens }) {
         {tab === "info"
           ? <>
             {qtdItens(o) > 1 && (() => {
-              const total = qtdItens(o), rec = qtdRecebidos(o), todos = rec === total;
-              const idxFalta = o.itens.map((i, n) => (i.recebido ? -1 : n)).filter(n => n >= 0);
-              const idxTodos = o.itens.map((_, n) => n);
+              const c = contaSit(o), total = c.total, todos = c.chegou === total, marcados = c.chegou + c.transporte;
+              const idx = f => o.itens.map((i, n) => (f(sitItem(i)) ? n : -1)).filter(n => n >= 0);
+              const resumo = todos ? "Todos chegaram" : [c.chegou && c.chegou + " chegaram", c.transporte && c.transporte + " em transporte", c.aguardando && c.aguardando + " aguardando"].filter(Boolean).join(" · ");
+              const fl = filtroIt !== "todos" && marcados === 0 ? "todos" : filtroIt;
+              const mostra = i => fl === "todos" || (fl === "aguardando" ? !sitItem(i) : sitItem(i) === fl);
               return (
                 <div className="itens-det">
                   <div className="itens-top">
                     <div className="itens-det-t">Itens do pedido <span>{total}</span></div>
-                    <div className={"itens-prog" + (todos ? " all" : "")}>{todos ? "Todos chegaram" : rec + " de " + total + " chegaram"}</div>
+                    <div className={"itens-prog" + (todos ? " all" : "")}>{resumo}</div>
                   </div>
-                  <div className="itens-bar" aria-hidden="true"><i style={{ width: Math.round(rec / total * 100) + "%" }}></i></div>
+                  <div className="itens-bar" aria-hidden="true"><i style={{ width: (c.chegou / total * 100) + "%" }}></i><i className="t" style={{ width: (c.transporte / total * 100) + "%" }}></i></div>
                   <div className="itens-acts">
-                    {!todos && <button type="button" disabled={busy} onClick={() => mudaItens(idxFalta, true)}>Marcar todos como chegaram</button>}
-                    {rec > 0 && <button type="button" disabled={busy} onClick={() => mudaItens(idxTodos, false)}>Desmarcar todos</button>}
-                    {rec > 0 && !todos && <button type="button" onClick={() => setSoFalta(v => !v)}>{soFalta ? "Mostrar todos" : "Mostrar só os que faltam"}</button>}
+                    {c.aguardando > 0 && <button type="button" disabled={busy} onClick={() => mudaItens(idx(x => !x), "transporte")}>Marcar todos em transporte</button>}
+                    {!todos && <button type="button" disabled={busy} onClick={() => mudaItens(idx(x => x !== "chegou"), "chegou")}>Marcar todos como chegaram</button>}
+                    {marcados > 0 && <button type="button" disabled={busy} onClick={() => mudaItens(idx(x => !!x), "")}>Limpar marcações</button>}
                   </div>
-                  {o.itens.map((i, n) => (soFalta && i.recebido) ? null : (
-                    <div className={"itd " + (i.recebido ? "ok" : "pend")} key={n}>
-                      <button type="button" className="ck" disabled={busy} aria-pressed={!!i.recebido}
-                        title={i.recebido ? "Chegou — clique para desfazer" : "Marcar que este item chegou"}
-                        aria-label={(i.recebido ? "Desfazer chegada do item " : "Marcar chegada do item ") + (n + 1)}
-                        onClick={() => mudaItens([n], !i.recebido)}><Ic n="tick" /></button>
+                  {marcados > 0 && (
+                    <div className="itens-flt" role="group" aria-label="Filtrar itens">
+                      {[["todos", "Todos", total], ["aguardando", "Aguardando", c.aguardando], ["transporte", "Em transporte", c.transporte], ["chegou", "Chegaram", c.chegou]].map(f => (
+                        <button type="button" key={f[0]} aria-pressed={fl === f[0]} onClick={() => setFiltroIt(f[0])}>{f[1]} {f[2]}</button>
+                      ))}
+                    </div>
+                  )}
+                  {o.itens.map((i, n) => !mostra(i) ? null : (
+                    <div className={"itd " + (sitItem(i) === "chegou" ? "ok" : sitItem(i) === "transporte" ? "tr" : "pend")} key={n}>
+                      <span className="bts">
+                        <button type="button" className="ck tr" disabled={busy} aria-pressed={sitItem(i) === "transporte"}
+                          title={sitItem(i) === "transporte" ? "Em transporte — clique para desfazer" : "Marcar como em transporte"}
+                          aria-label={(sitItem(i) === "transporte" ? "Desfazer transporte do item " : "Marcar em transporte o item ") + (n + 1)}
+                          onClick={() => mudaItens([n], sitItem(i) === "transporte" ? "" : "transporte")}><Ic n="truck" /><span className="lb">Em transporte</span></button>
+                        <button type="button" className="ck ch" disabled={busy} aria-pressed={sitItem(i) === "chegou"}
+                          title={sitItem(i) === "chegou" ? "Chegou — clique para desfazer" : "Marcar que este item chegou"}
+                          aria-label={(sitItem(i) === "chegou" ? "Desfazer chegada do item " : "Marcar chegada do item ") + (n + 1)}
+                          onClick={() => mudaItens([n], sitItem(i) === "chegou" ? "" : "chegou")}><Ic n="tick" /><span className="lb">Chegou</span></button>
+                      </span>
                       <span className="n">{n + 1}</span>
-                      <span className="d">{i.descricao}{i.recebido && <span className="rec">Chegou{i.recebidoEm ? " em " + diaMes(i.recebidoEm) : ""}</span>}</span>
+                      <span className="d">{i.descricao}
+                        {sitItem(i) === "chegou" && <span className="rec">Chegou{i.recebidoEm ? " em " + diaMes(i.recebidoEm) : ""}</span>}
+                        {sitItem(i) === "transporte" && <span className="rec">Em transporte{i.transporteEm ? " desde " + diaMes(i.transporteEm) : ""}</span>}
+                      </span>
                       <span className="q">{i.quantidade ? Number(i.quantidade).toLocaleString("pt-BR") + " un." : ""}{i.valorUnit ? " × " + formatBRL(i.valorUnit) : ""}</span>
                       <span className="v">{itemTotal(i) ? formatBRL(itemTotal(i)) : ""}</span>
                     </div>
