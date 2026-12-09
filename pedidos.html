@@ -175,56 +175,52 @@
 .ped-app .itens-det{margin:4px 0 12px;border:1px solid var(--line);border-radius:9px;background:var(--col);padding:4px 12px}
 .ped-app .itens-det-t{padding:8px 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .ped-app .itens-det-t span{margin-left:6px;letter-spacing:0}
-.ped-app .itd{display:grid;grid-template-columns:62px 20px minmax(0,1fr) auto auto;gap:4px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;align-items:start}
-.ped-app .itd .bts{display:flex;gap:4px;margin-top:-3px}
-.ped-app .itd .ck{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--line-strong);display:grid;place-items:center;cursor:pointer;padding:0}
-.ped-app .itd .ck .ic{width:15px;height:15px;stroke-width:2.2}
-.ped-app .itd .ck .lb{display:none;font-size:12px;font-weight:600;color:var(--ink-2)}
-.ped-app .itd .ck[aria-pressed="true"] .lb{color:#fff}
-.ped-app .itd .ck.tr:hover{border-color:var(--warn);color:var(--warn)}
-.ped-app .itd .ck.ch:hover{border-color:var(--ok);color:var(--ok)}
-.ped-app .itd .ck.ch .ic{stroke-width:2.6}
-.ped-app .itd .ck.tr[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:#fff}
-.ped-app .itd .ck.ch[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
-.ped-app .itd .ck[disabled]{opacity:.5;cursor:default}
-.ped-app .itd .rec{display:block;margin-top:2px;font-size:11.5px;font-weight:600}
-.ped-app .itd.ok .rec{color:var(--ok)}
-.ped-app .itd.tr .rec{color:var(--warn)}
-.ped-app .itd .rec.ant{color:var(--muted);font-weight:500}
-.ped-app .itens-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0 2px}
+.ped-app .itens-top{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;padding:8px 0 2px}
 .ped-app .itens-top .itens-det-t{padding:0}
 .ped-app .itens-prog{font-size:12.5px;font-weight:700;color:var(--ink-2)}
 .ped-app .itens-prog.all{color:var(--ok)}
-.ped-app .itens-bar{display:flex}
-.ped-app .itens-bar i.t{background:var(--warn);border-radius:0}
+.ped-app .itens-bar{display:flex;height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.ped-app .itens-bar i{display:block;height:100%}
+.ped-app .itens-bar i.s-pronto{background:var(--ok)}
+.ped-app .itens-bar i.s-confeccao{background:#7b5fd6}
+.ped-app .itens-bar i.s-chegou{background:var(--accent)}
+.ped-app .itens-bar i.s-transporte{background:var(--warn)}
+.ped-app .itens-acts{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;padding:2px 0 8px}
+.ped-app .itens-acts button{border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);cursor:pointer}
+.ped-app .itens-acts button[disabled]{opacity:.5;cursor:default}
+.ped-app .itens-acts select{height:28px;border:1px solid var(--line-strong);border-radius:99px;background:var(--surface);color:var(--ink-2);font:inherit;font-size:12px;font-weight:600;padding:0 8px;cursor:pointer}
 .ped-app .itens-flt{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 8px}
 .ped-app .itens-flt button{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);border-radius:99px;height:26px;padding:0 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .ped-app .itens-flt button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.ped-app .itens-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
-.ped-app .itens-bar i{display:block;height:100%;background:var(--ok)}
-.ped-app .itens-acts{display:flex;gap:14px;flex-wrap:wrap;padding:2px 0 8px}
-.ped-app .itens-acts button{border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);cursor:pointer}
-.ped-app .itens-acts button[disabled]{opacity:.5;cursor:default}
+.ped-app .itd{display:grid;grid-template-columns:20px minmax(0,1fr) auto 136px;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px;align-items:start}
+.ped-app .itd .n{grid-column:1;grid-row:1;color:var(--muted);font-weight:600}
+.ped-app .itd .d{grid-column:2;grid-row:1;overflow-wrap:anywhere}
+.ped-app .itd .v{grid-column:3;grid-row:1;font-weight:600;font-variant-numeric:tabular-nums;min-width:76px;text-align:right}
+.ped-app .itd .q{grid-column:2 / 4;grid-row:2;color:var(--ink-2);font-size:12px;font-variant-numeric:tabular-nums}
+.ped-app .itd .sit{grid-column:4;grid-row:1 / 3;align-self:start;width:100%;height:30px;margin-top:-3px;border-radius:99px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink-2);font:inherit;font-size:12px;font-weight:700;padding:0 8px;cursor:pointer}
+.ped-app .itd .sit[disabled]{opacity:.55;cursor:default}
+.ped-app .itd .sit.s-transporte{border-color:var(--warn);color:var(--warn);background:var(--warn-bg)}
+.ped-app .itd .sit.s-chegou{border-color:var(--accent);color:var(--accent);background:rgba(46,134,199,.12)}
+.ped-app .itd .sit.s-confeccao{border-color:#7b5fd6;color:#7b5fd6;background:rgba(123,95,214,.12)}
+.ped-app .itd .sit.s-pronto{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
+.ped-app .itd .rec{display:block;margin-top:2px;font-size:11.5px;font-weight:600}
+.ped-app .itd.s-transporte .rec{color:var(--warn)}
+.ped-app .itd.s-chegou .rec{color:var(--accent)}
+.ped-app .itd.s-confeccao .rec{color:#7b5fd6}
+.ped-app .itd.s-pronto .rec{color:var(--ok)}
+.ped-app .meta.sits{gap:3px 12px;margin-top:5px;font-size:12px}
+.ped-app .meta .sitc{display:inline-flex;align-items:center;gap:4px;font-weight:600;white-space:nowrap}
+.ped-app .meta .sitc.s-pronto,.ped-app .meta .sitc.s-pronto .ic{color:var(--ok)}
+.ped-app .meta .sitc.s-confeccao,.ped-app .meta .sitc.s-confeccao .ic{color:#7b5fd6}
+.ped-app .meta .sitc.s-chegou,.ped-app .meta .sitc.s-chegou .ic{color:var(--accent)}
+.ped-app .meta .sitc.s-transporte,.ped-app .meta .sitc.s-transporte .ic{color:var(--warn)}
 @media (max-width:560px){
   .ped-app .itd{grid-template-columns:16px minmax(0,1fr) auto;gap:2px 8px}
-  .ped-app .itd .n{grid-column:1;grid-row:1}
-  .ped-app .itd .d{grid-column:2;grid-row:1}
-  .ped-app .itd .v{grid-column:3;grid-row:1;min-width:0;white-space:nowrap}
-  .ped-app .itd .q{grid-column:2 / -1;grid-row:2;font-size:12px;white-space:normal}
-  .ped-app .itd .bts{grid-column:2 / -1;grid-row:3;margin:4px 0 2px}
-  .ped-app .itd .ck{width:auto;height:30px;border-radius:99px;padding:0 11px 0 9px;gap:5px;display:inline-flex;align-items:center}
-  .ped-app .itd .ck .lb{display:inline}
+  .ped-app .itd .v{min-width:0;white-space:nowrap}
+  .ped-app .itd .q{grid-column:2 / -1;white-space:normal}
+  .ped-app .itd .sit{grid-column:2 / -1;grid-row:3;height:34px;margin:4px 0 2px}
   .ped-app .itens-det{padding:4px 10px}
 }
-}
-.ped-app .meta .chegou{color:var(--ok);font-weight:600}
-.ped-app .meta .chegou .ic{color:var(--ok)}
-.ped-app .meta .transp{color:var(--warn);font-weight:600}
-.ped-app .meta .transp .ic{color:var(--warn)}
-.ped-app .itd .n{color:var(--muted);font-weight:600}
-.ped-app .itd .d{overflow-wrap:anywhere}
-.ped-app .itd .q{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ped-app .itd .v{font-weight:600;font-variant-numeric:tabular-nums;min-width:76px;text-align:right}
 .ped-app .kv{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
 .ped-app .kv dt{width:104px;flex:none;color:var(--muted);font-size:12.5px}
 .ped-app .kv dd{margin:0;overflow-wrap:anywhere}
@@ -557,19 +553,33 @@ function margem(o) { const v = Number(o.valor) || 0; return v > 0 ? (lucro(o) / 
    (descricao, quantidade, valorUnit) continuam gravados como RESUMO dos itens, para cartões, planilha,
    Financeiro e o app antigo seguirem funcionando. Pedido antigo (sem `itens`) é lido como 1 item. */
 function itemNovo() { return { descricao: "", quantidade: "", valorUnit: "" }; }
-/* Situação de cada item: ausente = aguardando; "transporte" = já saiu do fornecedor; "chegou" = recebido.
-   Datas em transporteEm / recebidoEm (AAAA-MM-DD). A cópia mantém essas marcas para não perdê-las ao editar o pedido. */
-function sitItem(i) { return i && (i.situacao === "chegou" || i.situacao === "transporte") ? i.situacao : ""; }
+/* Situação de cada item (andamento próprio, dentro do mesmo pedido): ausente = aguardando → "transporte" → "chegou" →
+   "confeccao" → "pronto". Cada passo grava a data (transporteEm / recebidoEm / confeccaoEm / prontoEm, AAAA-MM-DD).
+   A cópia do item mantém essas marcas para não perdê-las quando o pedido é editado. */
+const SIT_ORDEM = ["", "transporte", "chegou", "confeccao", "pronto"];
+const SIT_INFO = {
+  "":        { nome: "Aguardando",    plural: "aguardando",    data: "" },
+  transporte:{ nome: "Em transporte", plural: "em transporte", data: "transporteEm", txt: d => "Em transporte desde " + d, icon: "truck" },
+  chegou:    { nome: "Chegou",        plural: "chegaram",      data: "recebidoEm",   txt: d => "Chegou em " + d,           icon: "tick" },
+  confeccao: { nome: "Em confecção",  plural: "em confecção",  data: "confeccaoEm",  txt: d => "Em confecção desde " + d,  icon: "printer" },
+  pronto:    { nome: "Pronto",        plural: "prontos",       data: "prontoEm",     txt: d => "Pronto em " + d,           icon: "check" },
+};
+function sitItem(i) { const x = i && i.situacao; return SIT_ORDEM.indexOf(x) > 0 ? x : ""; }
 function itemCopia(i) {
   const r = { descricao: i.descricao || "", quantidade: i.quantidade == null ? "" : i.quantidade, valorUnit: i.valorUnit == null ? "" : i.valorUnit };
   const sit = sitItem(i);
-  if (sit) { r.situacao = sit; if (i.transporteEm) r.transporteEm = i.transporteEm; if (sit === "chegou" && i.recebidoEm) r.recebidoEm = i.recebidoEm; }
+  if (sit) { r.situacao = sit; SIT_ORDEM.slice(1).forEach(k => { const f = SIT_INFO[k].data; if (i[f]) r[f] = i[f]; }); }
   return r;
 }
 function contaSit(o) {
-  const l = Array.isArray(o.itens) ? o.itens : []; let c = 0, t = 0;
-  l.forEach(i => { const x = sitItem(i); if (x === "chegou") c++; else if (x === "transporte") t++; });
-  return { total: l.length, chegou: c, transporte: t, aguardando: l.length - c - t };
+  const l = Array.isArray(o.itens) ? o.itens : [];
+  const c = { total: l.length, aguardando: 0, transporte: 0, chegou: 0, confeccao: 0, pronto: 0 };
+  l.forEach(i => { c[sitItem(i) || "aguardando"]++; });
+  return c;
+}
+function resumoSit(c, todosTxt) {
+  if (c.total && c.pronto === c.total) return todosTxt || "Todos prontos";
+  return ["pronto", "confeccao", "chegou", "transporte", "aguardando"].filter(k => c[k]).map(k => c[k] + " " + SIT_INFO[k === "aguardando" ? "" : k].plural).join(" · ");
 }
 function hojeLocal() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function diaMes(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? m[3] + "/" + m[2] : ""; }
@@ -591,7 +601,7 @@ function resumoItens(l) {
 function qtdItens(o) { return Array.isArray(o.itens) ? o.itens.length : 0; }
 function itensTexto(o) {
   if (qtdItens(o) < 2) return "";
-  return o.itens.map(i => String(i.descricao || "") + (i.quantidade ? " — " + i.quantidade + " un." + (i.valorUnit ? " × " + formatBRL(i.valorUnit) : "") : "")).join(" | ");
+  return o.itens.map(i => String(i.descricao || "") + (i.quantidade ? " — " + i.quantidade + " un." + (i.valorUnit ? " × " + formatBRL(i.valorUnit) : "") : "") + (sitItem(i) ? " [" + SIT_INFO[sitItem(i)].nome + "]" : "")).join(" | ");
 }
 /* ---------- Documento fiscal (NF) ---------- */
 const NF_LIMITE = 7; // dias; depois disso a etiqueta "Sem NF" fica vermelha
@@ -700,6 +710,8 @@ function PedidosApp() {
   const [fPrio, setFPrio] = useState("all");
   const [toast, setToast] = useState(null);
   const [confirmDel, setConfirmDel] = useState(null);
+  const [sugestao, setSugestao] = useState(null);
+  const sugRecusadas = useRef(new Set());
   const [restorePend, setRestorePend] = useState(null);
   const [showSum, setShowSum] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -970,13 +982,15 @@ function PedidosApp() {
       return null;
     }
   }
-  // Muda a situação de itens do pedido: "transporte", "chegou" ou "" (volta a aguardando). Lê o pedido do banco e grava só
-  // a lista de itens e o histórico, numa transação, para não sobrescrever o que mudou em outra tela.
+  // Muda a situação de itens do pedido (veja SIT_ORDEM; "" volta a aguardando). Lê o pedido do banco e grava só a lista
+  // de itens e o histórico, numa transação, para não sobrescrever o que mudou em outra tela. A etapa do pedido NÃO muda
+  // sozinha: no máximo o sistema pergunta se você quer mover o pedido (veja sugerirEtapa).
   async function marcarItens(o, indices, situacao) {
     const ref = db.collection(COL).doc(o.id);
     const quem = ((firebase.auth().currentUser || {}).email) || "";
     const hoje = hojeLocal();
-    let n = 0;
+    const rankNovo = SIT_ORDEM.indexOf(situacao || "");
+    let n = 0, final = null;
     try {
       await db.runTransaction(async tx => {
         n = 0;
@@ -994,25 +1008,51 @@ function PedidosApp() {
         indices.forEach(k => {
           const it = lista[k];
           if (sitItem(it) === (situacao || "")) return;
-          if (!situacao) { delete it.situacao; delete it.transporteEm; delete it.recebidoEm; }
-          else if (situacao === "transporte") { it.situacao = "transporte"; it.transporteEm = hoje; delete it.recebidoEm; }
-          else { it.situacao = "chegou"; it.recebidoEm = hoje; }
+          if (!situacao) { delete it.situacao; SIT_ORDEM.slice(1).forEach(x => delete it[SIT_INFO[x].data]); }
+          else {
+            it.situacao = situacao; it[SIT_INFO[situacao].data] = hoje;
+            SIT_ORDEM.slice(rankNovo + 1).forEach(x => delete it[SIT_INFO[x].data]);   // passos à frente deixam de valer
+          }
           n++; nomes.push(String(it.descricao || "").trim());
         });
         if (!n) return;
+        final = lista;
         const c = contaSit({ itens: lista });
         const quais = n <= 3 ? nomes.join("; ") : n + " itens";
-        const acao = situacao === "chegou" ? "Item recebido" : situacao === "transporte" ? "Item em transporte" : "Situação do item desfeita";
+        const acao = { transporte: "Item em transporte", chegou: "Item recebido", confeccao: "Item em confecção", pronto: "Item pronto" }[situacao] || "Situação do item desfeita";
         tx.update(ref, {
           itens: lista,
-          historico: [...(d.historico || []), { data: new Date().toISOString(), acao, detalhes: quais + " · agora: " + c.chegou + " chegaram, " + c.transporte + " em transporte, " + c.aguardando + " aguardando" }],
+          historico: [...(d.historico || []), { data: new Date().toISOString(), acao, detalhes: quais + " · agora: " + resumoSit(c, "todos prontos") }],
           alteradoPor: quem, alteradoEm: firebase.firestore.FieldValue.serverTimestamp(),
         });
       });
-      if (n) flash(situacao === "chegou" ? (n === 1 ? "Item marcado como chegou." : n + " itens marcados como chegaram.")
-        : situacao === "transporte" ? (n === 1 ? "Item marcado em transporte." : n + " itens marcados em transporte.")
-        : (n === 1 ? "Marca do item removida." : "Marcas removidas."));
+      if (!n) return;
+      const nome = (SIT_INFO[situacao || ""] || SIT_INFO[""]);
+      flash(!situacao ? (n === 1 ? "Marca do item removida." : "Marcas removidas.")
+        : n === 1 ? "Item: " + nome.nome.toLowerCase() + "." : n + " itens: " + nome.nome.toLowerCase() + ".");
+      sugerirEtapa(o, situacao, final);
     } catch (e) { flash("Não foi possível atualizar: " + e.message, "err"); }
+  }
+  // Só sugere (nunca move sozinho): 1º item em confecção com o pedido ainda numa etapa anterior; todos prontos.
+  function sugerirEtapa(o, situacao, lista) {
+    if (!lista) return;
+    const atual = orders.find(x => x.id === o.id) || o;
+    const c = contaSit({ itens: lista });
+    const idxAtual = stagesRaw.findIndex(x => x.id === atual.status);
+    const conf = stagesRaw.find(x => x.id === "confeccao") || stagesRaw.find(x => /confec/i.test(x.label || ""));
+    const idxConf = conf ? stagesRaw.findIndex(x => x.id === conf.id) : -1;
+    const chave = t => o.id + "|" + t;
+    if ((situacao === "confeccao" || situacao === "pronto") && idxConf >= 0 && idxAtual >= 0 && idxAtual < idxConf && !sugRecusadas.current.has(chave("conf"))) {
+      setSugestao({ tipo: "conf", pedidoId: o.id, titulo: "Mover o pedido para “" + conf.label + "”?",
+        texto: "Já há item em produção, mas o pedido ainda está em “" + stageLabel(atual.status, stagesRaw) + "”. Quer mover o pedido todo? Cada item continua com a situação dele.", alvo: conf.id });
+      return;
+    }
+    if (situacao === "pronto" && c.total && c.pronto === c.total && idxAtual >= 0 && !sugRecusadas.current.has(chave("prontos"))) {
+      const st = stagesFlow.find(x => x.id === atual.status);
+      const st2 = st && stageDoCard(atual, st);
+      if (st2 && st2.next) setSugestao({ tipo: "prox", pedidoId: o.id, titulo: "Todos os itens estão prontos",
+        texto: "Avançar o pedido de “" + stageLabel(atual.status, stagesRaw) + "” para “" + stageLabel(st2.next, stagesRaw) + "”?" });
+    }
   }
   async function moveTo(o, to) {
     await fbSet(pushHistory({ ...o, status: to }, "Etapa alterada", stageLabel(o.status, stagesRaw) + " → " + stageLabel(to, stagesRaw)));
@@ -1432,6 +1472,27 @@ function PedidosApp() {
         </Overlay>
       )}
 
+      {sugestao && (() => {
+        const ped = orders.find(x => x.id === sugestao.pedidoId);
+        const fechar = recusar => { if (recusar) sugRecusadas.current.add(sugestao.pedidoId + "|" + (sugestao.tipo === "conf" ? "conf" : "prontos")); setSugestao(null); };
+        return (
+          <Overlay onClose={() => fechar(true)}>
+            <div className="dlg sm" role="alertdialog" aria-modal="true" aria-label={sugestao.titulo}>
+              <div className="dlg-h"><h2>{sugestao.titulo}</h2></div>
+              <div className="dlg-b"><p style={{ margin: 0, color: "var(--ink-2)" }}>{sugestao.texto}</p></div>
+              <div className="dlg-f">
+                <button className="btn" onClick={() => fechar(true)}>Agora não</button>
+                <button className="btn primary" onClick={() => {
+                  setSugestao(null);
+                  if (!ped) return;
+                  if (sugestao.tipo === "conf") moveTo(ped, sugestao.alvo);
+                  else { const st = stagesFlow.find(x => x.id === ped.status); if (st) avancarPedido(ped, stageDoCard(ped, st)); }
+                }}>{sugestao.tipo === "conf" ? "Mover o pedido" : "Avançar o pedido"}</button>
+              </div>
+            </div>
+          </Overlay>
+        );
+      })()}
       {confirmDel && (
         <Overlay onClose={() => setConfirmDel(null)}>
           <div className="dlg sm" role="alertdialog" aria-modal="true" aria-label="Excluir pedido">
@@ -1482,15 +1543,14 @@ function OrderCard({ o, stage, onOpen, onEdit, onDel, onNext, onPrev, nfAct }) {
       )}
       {qtdItens(o) > 1 && (() => {
         const c = contaSit(o);
-        if (!c.chegou && !c.transporte) return null;
+        if (c.aguardando === c.total) return null;
         return (
-          <div className="meta">
-            {c.chegou === c.total
-              ? <span className="chegou"><Ic n="check" />Todos os itens chegaram</span>
-              : <>
-                {c.chegou > 0 && <span className="chegou"><Ic n="check" />{c.chegou} chegaram</span>}
-                {c.transporte > 0 && <span className="transp"><Ic n="truck" />{c.transporte} em transporte</span>}
-              </>}
+          <div className="meta sits">
+            {c.pronto === c.total
+              ? <span className="sitc s-pronto"><Ic n="check" />Todos os itens prontos</span>
+              : ["pronto", "confeccao", "chegou", "transporte"].filter(k => c[k]).map(k => (
+                <span key={k} className={"sitc s-" + k}><Ic n={SIT_INFO[k].icon} />{c[k]} {SIT_INFO[k].plural}</span>
+              ))}
           </div>
         );
       })()}
@@ -1577,49 +1637,46 @@ function DetailPanel({ o, onClose, onEdit, onDelete, onNf, onItens }) {
         {tab === "info"
           ? <>
             {qtdItens(o) > 1 && (() => {
-              const c = contaSit(o), total = c.total, todos = c.chegou === total, marcados = c.chegou + c.transporte;
-              const idx = f => o.itens.map((i, n) => (f(sitItem(i)) ? n : -1)).filter(n => n >= 0);
-              const resumo = todos ? "Todos chegaram" : [c.chegou && c.chegou + " chegaram", c.transporte && c.transporte + " em transporte", c.aguardando && c.aguardando + " aguardando"].filter(Boolean).join(" · ");
+              const c = contaSit(o), total = c.total, marcados = total - c.aguardando;
+              const idx = f => o.itens.map((i, n) => (f(SIT_ORDEM.indexOf(sitItem(i))) ? n : -1)).filter(n => n >= 0);
               const fl = filtroIt !== "todos" && marcados === 0 ? "todos" : filtroIt;
               const mostra = i => fl === "todos" || (fl === "aguardando" ? !sitItem(i) : sitItem(i) === fl);
+              const chips = [["todos", "Todos", total], ["aguardando", "Aguardando", c.aguardando], ...SIT_ORDEM.slice(1).map(k => [k, k === "chegou" ? "Chegaram" : k === "pronto" ? "Prontos" : SIT_INFO[k].nome, c[k]])];
               return (
                 <div className="itens-det">
                   <div className="itens-top">
                     <div className="itens-det-t">Itens do pedido <span>{total}</span></div>
-                    <div className={"itens-prog" + (todos ? " all" : "")}>{resumo}</div>
+                    <div className={"itens-prog" + (c.pronto === total ? " all" : "")}>{marcados ? resumoSit(c) : ""}</div>
                   </div>
-                  <div className="itens-bar" aria-hidden="true"><i style={{ width: (c.chegou / total * 100) + "%" }}></i><i className="t" style={{ width: (c.transporte / total * 100) + "%" }}></i></div>
+                  <div className="itens-bar" aria-hidden="true">
+                    {["pronto", "confeccao", "chegou", "transporte"].map(k => <i key={k} className={"s-" + k} style={{ width: (c[k] / total * 100) + "%" }}></i>)}
+                  </div>
                   <div className="itens-acts">
-                    {c.aguardando > 0 && <button type="button" disabled={busy} onClick={() => mudaItens(idx(x => !x), "transporte")}>Marcar todos em transporte</button>}
-                    {!todos && <button type="button" disabled={busy} onClick={() => mudaItens(idx(x => x !== "chegou"), "chegou")}>Marcar todos como chegaram</button>}
-                    {marcados > 0 && <button type="button" disabled={busy} onClick={() => mudaItens(idx(x => !!x), "")}>Limpar marcações</button>}
+                    <select aria-label="Aplicar a todos os itens" disabled={busy} value="" onChange={e => { const v = e.target.value; if (v) mudaItens(idx(r => r < SIT_ORDEM.indexOf(v)), v); }}>
+                      <option value="">Aplicar a todos…</option>
+                      {SIT_ORDEM.slice(1).map(k => <option key={k} value={k}>Todos: {SIT_INFO[k].nome.toLowerCase()}</option>)}
+                    </select>
+                    {marcados > 0 && <button type="button" disabled={busy} onClick={() => mudaItens(idx(r => r > 0), "")}>Limpar marcações</button>}
                   </div>
                   {marcados > 0 && (
                     <div className="itens-flt" role="group" aria-label="Filtrar itens">
-                      {[["todos", "Todos", total], ["aguardando", "Aguardando", c.aguardando], ["transporte", "Em transporte", c.transporte], ["chegou", "Chegaram", c.chegou]].map(f => (
-                        <button type="button" key={f[0]} aria-pressed={fl === f[0]} onClick={() => setFiltroIt(f[0])}>{f[1]} {f[2]}</button>
+                      {chips.filter(x => x[0] === "todos" || x[2] > 0 || fl === x[0]).map(x => (
+                        <button type="button" key={x[0]} aria-pressed={fl === x[0]} onClick={() => setFiltroIt(x[0])}>{x[1]} {x[2]}</button>
                       ))}
                     </div>
                   )}
                   {o.itens.map((i, n) => !mostra(i) ? null : (
-                    <div className={"itd " + (sitItem(i) === "chegou" ? "ok" : sitItem(i) === "transporte" ? "tr" : "pend")} key={n}>
-                      <span className="bts">
-                        <button type="button" className="ck tr" disabled={busy} aria-pressed={sitItem(i) === "transporte"}
-                          title={sitItem(i) === "transporte" ? "Em transporte — clique para desfazer" : "Marcar como em transporte"}
-                          aria-label={(sitItem(i) === "transporte" ? "Desfazer transporte do item " : "Marcar em transporte o item ") + (n + 1)}
-                          onClick={() => mudaItens([n], sitItem(i) === "transporte" ? "" : "transporte")}><Ic n="truck" /><span className="lb">Em transporte</span></button>
-                        <button type="button" className="ck ch" disabled={busy} aria-pressed={sitItem(i) === "chegou"}
-                          title={sitItem(i) === "chegou" ? "Chegou — clique para desfazer" : "Marcar que este item chegou"}
-                          aria-label={(sitItem(i) === "chegou" ? "Desfazer chegada do item " : "Marcar chegada do item ") + (n + 1)}
-                          onClick={() => mudaItens([n], sitItem(i) === "chegou" ? "" : "chegou")}><Ic n="tick" /><span className="lb">Chegou</span></button>
-                      </span>
+                    <div className={"itd s-" + sitItem(i)} key={n}>
                       <span className="n">{n + 1}</span>
                       <span className="d">{i.descricao}
-                        {sitItem(i) === "chegou" && <span className="rec">Chegou{i.recebidoEm ? " em " + diaMes(i.recebidoEm) : ""}</span>}
-                        {sitItem(i) === "transporte" && <span className="rec">Em transporte{i.transporteEm ? " desde " + diaMes(i.transporteEm) : ""}</span>}
+                        {sitItem(i) && i[SIT_INFO[sitItem(i)].data] && <span className="rec">{SIT_INFO[sitItem(i)].txt(diaMes(i[SIT_INFO[sitItem(i)].data]))}</span>}
                       </span>
-                      <span className="q">{i.quantidade ? Number(i.quantidade).toLocaleString("pt-BR") + " un." : ""}{i.valorUnit ? " × " + formatBRL(i.valorUnit) : ""}</span>
                       <span className="v">{itemTotal(i) ? formatBRL(itemTotal(i)) : ""}</span>
+                      <span className="q">{i.quantidade ? Number(i.quantidade).toLocaleString("pt-BR") + " un." : ""}{i.valorUnit ? " × " + formatBRL(i.valorUnit) : ""}</span>
+                      <select className={"sit s-" + sitItem(i)} disabled={busy} value={sitItem(i)} aria-label={"Situação do item " + (n + 1)}
+                        onChange={e => mudaItens([n], e.target.value)}>
+                        {SIT_ORDEM.map(k => <option key={k} value={k}>{SIT_INFO[k].nome}</option>)}
+                      </select>
                     </div>
                   ))}
                 </div>
