@@ -175,7 +175,33 @@
 .ped-app .itens-det{margin:4px 0 12px;border:1px solid var(--line);border-radius:9px;background:var(--col);padding:4px 12px}
 .ped-app .itens-det-t{padding:8px 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .ped-app .itens-det-t span{margin-left:6px;letter-spacing:0}
-.ped-app .itd{display:grid;grid-template-columns:20px minmax(0,1fr) auto auto;gap:4px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;align-items:start}
+.ped-app .itd{display:grid;grid-template-columns:30px 20px minmax(0,1fr) auto auto;gap:4px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;align-items:start}
+.ped-app .itd.ok .d{color:var(--ink)}
+.ped-app .itd .ck{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);color:transparent;display:grid;place-items:center;cursor:pointer;padding:0;margin-top:-3px}
+.ped-app .itd .ck:hover{border-color:var(--ok);color:var(--ok)}
+.ped-app .itd .ck .ic{width:15px;height:15px;stroke-width:2.6}
+.ped-app .itd.ok .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.ped-app .itd .ck[disabled]{opacity:.5;cursor:default}
+.ped-app .itd .rec{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--ok)}
+.ped-app .itd.pend .rec{color:var(--muted);font-weight:500}
+.ped-app .itens-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0 2px}
+.ped-app .itens-top .itens-det-t{padding:0}
+.ped-app .itens-prog{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.ped-app .itens-prog.all{color:var(--ok)}
+.ped-app .itens-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.ped-app .itens-bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.ped-app .itens-acts{display:flex;gap:14px;flex-wrap:wrap;padding:2px 0 8px}
+.ped-app .itens-acts button{border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--accent);cursor:pointer}
+.ped-app .itens-acts button[disabled]{opacity:.5;cursor:default}
+@media (max-width:560px){
+  .ped-app .itd{grid-template-columns:30px 16px minmax(0,1fr) auto;gap:2px 8px}
+  .ped-app .itd .q{grid-column:3 / -1;grid-row:2;font-size:12px;white-space:normal}
+  .ped-app .itd .v{grid-column:4;grid-row:1;min-width:0;white-space:nowrap}
+  .ped-app .itd .ck{margin-top:0}
+  .ped-app .itens-det{padding:4px 10px}
+}
+.ped-app .meta .chegou{color:var(--ok);font-weight:600}
+.ped-app .meta .chegou .ic{color:var(--ok)}
 .ped-app .itd .n{color:var(--muted);font-weight:600}
 .ped-app .itd .d{overflow-wrap:anywhere}
 .ped-app .itd .q{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -441,6 +467,7 @@ const ICONS = {
   printer:<><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></>,
   truck:<><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></>,
   check:<><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></>,
+  tick:<path d="m5 12.5 4.5 4.5L19 7.5"/>,
   alert:<><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></>,
   file:<><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></>,
   quote:<><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></>,
@@ -511,9 +538,18 @@ function margem(o) { const v = Number(o.valor) || 0; return v > 0 ? (lucro(o) / 
    (descricao, quantidade, valorUnit) continuam gravados como RESUMO dos itens, para cartões, planilha,
    Financeiro e o app antigo seguirem funcionando. Pedido antigo (sem `itens`) é lido como 1 item. */
 function itemNovo() { return { descricao: "", quantidade: "", valorUnit: "" }; }
+/* Cópia de um item mantendo a marca de recebimento (recebido / recebidoEm), para não perdê-la ao editar o pedido. */
+function itemCopia(i) {
+  const r = { descricao: i.descricao || "", quantidade: i.quantidade == null ? "" : i.quantidade, valorUnit: i.valorUnit == null ? "" : i.valorUnit };
+  if (i.recebido) { r.recebido = true; if (i.recebidoEm) r.recebidoEm = i.recebidoEm; }
+  return r;
+}
+function qtdRecebidos(o) { return Array.isArray(o.itens) ? o.itens.filter(i => i && i.recebido).length : 0; }
+function hojeLocal() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function diaMes(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? m[3] + "/" + m[2] : ""; }
 function itensDoPedido(o) {
   if (Array.isArray(o.itens) && o.itens.length) {
-    return o.itens.map(i => ({ descricao: i.descricao || "", quantidade: i.quantidade == null ? "" : i.quantidade, valorUnit: i.valorUnit == null ? "" : i.valorUnit }));
+    return o.itens.map(i => itemCopia(i));
   }
   return [{ descricao: o.descricao || "", quantidade: o.quantidade || "", valorUnit: o.valorUnit || "" }];
 }
@@ -763,7 +799,7 @@ function PedidosApp() {
     if (!lista.length) { flash("Descreva pelo menos um item do pedido.", "err"); return; }
     const semDesc = (form.itens || []).findIndex(i => !itemVazio(i) && !String(i.descricao || "").trim());
     if (semDesc >= 0) { flash("Descreva o item " + (semDesc + 1) + ".", "err"); return; }
-    const itensSalvar = lista.map(i => ({ descricao: i.descricao || "", quantidade: i.quantidade || "", valorUnit: i.valorUnit || "" }));
+    const itensSalvar = lista.map(i => ({ ...itemCopia(i), quantidade: i.quantidade || "", valorUnit: i.valorUnit || "" }));
     const ped = { ...form, ...resumoItens(itensSalvar), itens: itensSalvar };
     let updated;
     if (modal === "add") {
@@ -907,6 +943,45 @@ function PedidosApp() {
       flash("O pedido foi atualizado, mas a conta a receber não foi criada: " + e.message + ". Use \"Gerar de pedidos\" no Financeiro.", "err");
       return null;
     }
+  }
+  // Marca / desmarca que itens do pedido já chegaram. Lê o pedido do banco e grava só a lista de itens e o histórico,
+  // numa transação, para não sobrescrever o que mudou em outra tela.
+  async function marcarItens(o, indices, marcado) {
+    const ref = db.collection(COL).doc(o.id);
+    const quem = ((firebase.auth().currentUser || {}).email) || "";
+    const hoje = hojeLocal();
+    let n = 0;
+    try {
+      await db.runTransaction(async tx => {
+        n = 0;
+        const snap = await tx.get(ref);
+        if (!snap.exists) throw new Error("Pedido não encontrado.");
+        const d = snap.data();
+        if (!Array.isArray(d.itens) || !d.itens.length) throw new Error("Este pedido não tem lista de itens.");
+        const lista = d.itens.map(i => ({ ...i }));
+        indices.forEach(k => {
+          const esperado = (o.itens || [])[k];
+          if (!lista[k] || !esperado || String(lista[k].descricao || "") !== String(esperado.descricao || ""))
+            throw new Error("A lista de itens mudou em outra tela. Feche e abra o pedido de novo.");
+        });
+        const nomes = [];
+        indices.forEach(k => {
+          const it = lista[k];
+          if (marcado && !it.recebido) { it.recebido = true; it.recebidoEm = hoje; n++; nomes.push(String(it.descricao || "").trim()); }
+          else if (!marcado && it.recebido) { delete it.recebido; delete it.recebidoEm; n++; nomes.push(String(it.descricao || "").trim()); }
+        });
+        if (!n) return;
+        const rec = lista.filter(i => i.recebido).length;
+        const quais = n <= 3 ? nomes.join("; ") : n + " itens";
+        const acao = marcado ? "Item recebido" : "Recebimento desfeito";
+        tx.update(ref, {
+          itens: lista,
+          historico: [...(d.historico || []), { data: new Date().toISOString(), acao, detalhes: quais + " · já chegaram " + rec + " de " + lista.length }],
+          alteradoPor: quem, alteradoEm: firebase.firestore.FieldValue.serverTimestamp(),
+        });
+      });
+      if (n) flash(marcado ? (n === 1 ? "Item marcado como chegou." : n + " itens marcados como chegaram.") : (n === 1 ? "Marca de chegada removida." : "Marcas de chegada removidas."));
+    } catch (e) { flash("Não foi possível atualizar: " + e.message, "err"); }
   }
   async function moveTo(o, to) {
     await fbSet(pushHistory({ ...o, status: to }, "Etapa alterada", stageLabel(o.status, stagesRaw) + " → " + stageLabel(to, stagesRaw)));
@@ -1306,7 +1381,7 @@ function PedidosApp() {
 
       {modal === "detail" && detailOrder && (
         <Overlay onClose={() => setModal(null)}>
-          <DetailPanel o={detailOrder} onClose={() => setModal(null)} onEdit={() => openEdit(detailOrder)} onDelete={() => setConfirmDel(detailOrder.id)} onNf={() => nfAbrir(detailOrder, "todas")} />
+          <DetailPanel o={detailOrder} onClose={() => setModal(null)} onEdit={() => openEdit(detailOrder)} onDelete={() => setConfirmDel(detailOrder.id)} onNf={() => nfAbrir(detailOrder, "todas")} onItens={(idx, marcado) => marcarItens(detailOrder, idx, marcado)} />
         </Overlay>
       )}
 
@@ -1369,7 +1444,7 @@ function OrderCard({ o, stage, onOpen, onEdit, onDel, onNext, onPrev, nfAct }) {
       {(o.quantidade || o.valor) && (
         <div className="meta">
           {qtdItens(o) > 1
-            ? <span><Ic n="package" />{qtdItens(o)} itens</span>
+            ? <span><Ic n="package" />{qtdItens(o)} itens{qtdRecebidos(o) > 0 && <b className="chegou"> · {qtdRecebidos(o) === qtdItens(o) ? "todos chegaram" : qtdRecebidos(o) + " chegaram"}</b>}</span>
             : o.quantidade && <span><Ic n="package" />{Number(o.quantidade).toLocaleString("pt-BR")} un.</span>}
           {o.valor && <span className="money">{formatBRL(o.valor)}</span>}
         </div>
@@ -1409,8 +1484,11 @@ function OrderCard({ o, stage, onOpen, onEdit, onDel, onNext, onPrev, nfAct }) {
 }
 
 /* ---------- Detalhes ---------- */
-function DetailPanel({ o, onClose, onEdit, onDelete, onNf }) {
+function DetailPanel({ o, onClose, onEdit, onDelete, onNf, onItens }) {
   const [tab, setTab] = useState("info");
+  const [soFalta, setSoFalta] = useState(false);
+  const [busy, setBusy] = useState(false);
+  async function mudaItens(idx, marcado) { if (busy) return; setBusy(true); try { await onItens(idx, marcado); } finally { setBusy(false); } }
   const stages = useStages();
   const fields = useFields();
   const pr = PRIORITIES.find(p => p.id === o.prioridade);
@@ -1453,19 +1531,37 @@ function DetailPanel({ o, onClose, onEdit, onDelete, onNf }) {
       <div className="dlg-b">
         {tab === "info"
           ? <>
-            {qtdItens(o) > 1 && (
-              <div className="itens-det">
-                <div className="itens-det-t">Itens do pedido <span>{qtdItens(o)}</span></div>
-                {o.itens.map((i, n) => (
-                  <div className="itd" key={n}>
-                    <span className="n">{n + 1}</span>
-                    <span className="d">{i.descricao}</span>
-                    <span className="q">{i.quantidade ? Number(i.quantidade).toLocaleString("pt-BR") + " un." : ""}{i.valorUnit ? " × " + formatBRL(i.valorUnit) : ""}</span>
-                    <span className="v">{itemTotal(i) ? formatBRL(itemTotal(i)) : ""}</span>
+            {qtdItens(o) > 1 && (() => {
+              const total = qtdItens(o), rec = qtdRecebidos(o), todos = rec === total;
+              const idxFalta = o.itens.map((i, n) => (i.recebido ? -1 : n)).filter(n => n >= 0);
+              const idxTodos = o.itens.map((_, n) => n);
+              return (
+                <div className="itens-det">
+                  <div className="itens-top">
+                    <div className="itens-det-t">Itens do pedido <span>{total}</span></div>
+                    <div className={"itens-prog" + (todos ? " all" : "")}>{todos ? "Todos chegaram" : rec + " de " + total + " chegaram"}</div>
                   </div>
-                ))}
-              </div>
-            )}
+                  <div className="itens-bar" aria-hidden="true"><i style={{ width: Math.round(rec / total * 100) + "%" }}></i></div>
+                  <div className="itens-acts">
+                    {!todos && <button type="button" disabled={busy} onClick={() => mudaItens(idxFalta, true)}>Marcar todos como chegaram</button>}
+                    {rec > 0 && <button type="button" disabled={busy} onClick={() => mudaItens(idxTodos, false)}>Desmarcar todos</button>}
+                    {rec > 0 && !todos && <button type="button" onClick={() => setSoFalta(v => !v)}>{soFalta ? "Mostrar todos" : "Mostrar só os que faltam"}</button>}
+                  </div>
+                  {o.itens.map((i, n) => (soFalta && i.recebido) ? null : (
+                    <div className={"itd " + (i.recebido ? "ok" : "pend")} key={n}>
+                      <button type="button" className="ck" disabled={busy} aria-pressed={!!i.recebido}
+                        title={i.recebido ? "Chegou — clique para desfazer" : "Marcar que este item chegou"}
+                        aria-label={(i.recebido ? "Desfazer chegada do item " : "Marcar chegada do item ") + (n + 1)}
+                        onClick={() => mudaItens([n], !i.recebido)}><Ic n="tick" /></button>
+                      <span className="n">{n + 1}</span>
+                      <span className="d">{i.descricao}{i.recebido && <span className="rec">Chegou{i.recebidoEm ? " em " + diaMes(i.recebidoEm) : ""}</span>}</span>
+                      <span className="q">{i.quantidade ? Number(i.quantidade).toLocaleString("pt-BR") + " un." : ""}{i.valorUnit ? " × " + formatBRL(i.valorUnit) : ""}</span>
+                      <span className="v">{itemTotal(i) ? formatBRL(itemTotal(i)) : ""}</span>
+                    </div>
+                  ))}
+                </div>
+              );
+            })()}
             <dl style={{ margin: 0 }}>{rows.map(r => <div className="kv" key={r[0]}><dt>{r[0]}</dt><dd className={r[2] ? "bad" : ""}>{r[1]}</dd></div>)}</dl>
           </>
           : hist.length === 0
