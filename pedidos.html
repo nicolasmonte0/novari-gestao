@@ -1550,7 +1550,7 @@ function PedidosApp() {
       )}
 
       {modal === "detail" && detailOrder && (
-        <Overlay onClose={() => setModal(null)}>
+        <Overlay fixo onClose={() => setModal(null)}>
           <DetailPanel o={detailOrder} onClose={() => setModal(null)} onEdit={() => openEdit(detailOrder)} onDelete={() => setConfirmDel(detailOrder.id)} onNf={() => nfAbrir(detailOrder, "todas")} onItens={(idx, sit) => marcarItens(detailOrder, idx, sit)} onObs={(k, t) => salvarObsItem(detailOrder, k, t)} />
         </Overlay>
       )}
