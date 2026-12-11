@@ -206,6 +206,13 @@
 .ped-app .itd .sit.s-pronto{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
 .ped-app .itd .sit.s-entregue{border-color:#0e7490;color:#0e7490;background:rgba(14,116,144,.12)}
 .ped-app .itd .rec{display:block;margin-top:2px;font-size:11.5px;font-weight:600}
+.ped-app .itd .obsx{grid-column:2 / -1;grid-row:3;margin-top:4px;min-width:0}
+.ped-app .itd .obs-t{margin:0 0 3px;padding:6px 9px;border-left:3px solid var(--line-strong);border-radius:0 6px 6px 0;background:var(--surface);font-size:12.5px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.ped-app .itd .obs-b{border:0;background:none;padding:0;font:inherit;font-size:12px;font-weight:600;color:var(--accent);cursor:pointer}
+.ped-app .itd .obs-b[disabled]{opacity:.5;cursor:default}
+.ped-app .itd .obs-ed textarea{width:100%;min-height:62px;resize:vertical;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;padding:7px 9px}
+.ped-app .itd .obs-ed .obs-act{display:flex;gap:8px;align-items:center;margin-top:5px;flex-wrap:wrap}
+.ped-app .itd .obs-ed small{color:var(--muted);font-size:11.5px;margin-left:auto}
 .ped-app .itd.s-transporte .rec{color:var(--warn)}
 .ped-app .itd.s-chegou .rec{color:var(--accent)}
 .ped-app .itd.s-confeccao .rec{color:#7b5fd6}
@@ -230,6 +237,7 @@
   .ped-app .itd .v{min-width:0;white-space:nowrap}
   .ped-app .itd .q{grid-column:2 / -1;white-space:normal}
   .ped-app .itd .sit{grid-column:2 / -1;grid-row:3;height:34px;margin:4px 0 2px}
+  .ped-app .itd .obsx{grid-row:4}
   .ped-app .itens-det{padding:4px 10px}
 }
 .ped-app .kv{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -580,6 +588,7 @@ const SIT_INFO = {
 function sitItem(i) { const x = i && i.situacao; return SIT_ORDEM.indexOf(x) > 0 ? x : ""; }
 function itemCopia(i) {
   const r = { descricao: i.descricao || "", quantidade: i.quantidade == null ? "" : i.quantidade, valorUnit: i.valorUnit == null ? "" : i.valorUnit };
+  if (typeof i.obs === "string" && i.obs.trim()) r.obs = i.obs;
   const sit = sitItem(i);
   if (sit) { r.situacao = sit; SIT_ORDEM.slice(1).forEach(k => { const f = SIT_INFO[k].data; if (i[f]) r[f] = i[f]; }); }
   return r;
@@ -638,7 +647,7 @@ function resumoItens(l) {
 function qtdItens(o) { return Array.isArray(o.itens) ? o.itens.length : 0; }
 function itensTexto(o) {
   if (qtdItens(o) < 2) return "";
-  return o.itens.map(i => String(i.descricao || "") + (i.quantidade ? " — " + i.quantidade + " un." + (i.valorUnit ? " × " + formatBRL(i.valorUnit) : "") : "") + (sitItem(i) ? " [" + SIT_INFO[sitItem(i)].nome + "]" : "")).join(" | ");
+  return o.itens.map(i => String(i.descricao || "") + (i.quantidade ? " — " + i.quantidade + " un." + (i.valorUnit ? " × " + formatBRL(i.valorUnit) : "") : "") + (sitItem(i) ? " [" + SIT_INFO[sitItem(i)].nome + "]" : "") + (i.obs ? " (Obs: " + String(i.obs).replace(/\s+/g, " ").trim() + ")" : "")).join(" | ");
 }
 /* ---------- Documento fiscal (NF) ---------- */
 const NF_LIMITE = 7; // dias; depois disso a etiqueta "Sem NF" fica vermelha
@@ -1069,6 +1078,40 @@ function PedidosApp() {
         : n === 1 ? "Item: " + nome.nome.toLowerCase() + "." : n + " itens: " + nome.nome.toLowerCase() + ".");
       sugerirEtapa(o, situacao, final);
     } catch (e) { flash("Não foi possível atualizar: " + e.message, "err"); }
+  }
+  // Observação de um item (campo `obs`, texto livre). Mesma segurança da situação: transação que lê o pedido do banco,
+  // confere a descrição do item e grava só `itens` + `historico`. O texto vai inteiro para o histórico do pedido.
+  async function salvarObsItem(o, k, texto) {
+    const novo = String(texto || "").trim().slice(0, 600);
+    const ref = db.collection(COL).doc(o.id);
+    const quem = ((firebase.auth().currentUser || {}).email) || "";
+    let mudou = false;
+    try {
+      await db.runTransaction(async tx => {
+        mudou = false;
+        const snap = await tx.get(ref);
+        if (!snap.exists) throw new Error("Pedido não encontrado.");
+        const d = snap.data();
+        const esperado = (o.itens || [])[k];
+        if (!Array.isArray(d.itens) || !d.itens[k] || !esperado || String(d.itens[k].descricao || "") !== String(esperado.descricao || ""))
+          throw new Error("A lista de itens mudou em outra tela. Feche e abra o pedido de novo.");
+        const lista = d.itens.map(i => ({ ...i }));
+        const antes = String(lista[k].obs || "").trim();
+        if (antes === novo) return;
+        if (novo) lista[k].obs = novo; else delete lista[k].obs;
+        mudou = true;
+        const nome = String(lista[k].descricao || "").trim();
+        const acao = !novo ? "Observação do item removida" : antes ? "Observação do item alterada" : "Observação do item";
+        const detalhes = !novo ? "Item " + (k + 1) + " · " + nome + " · era: " + antes : "Item " + (k + 1) + " · " + nome + " · " + novo;
+        tx.update(ref, {
+          itens: lista,
+          historico: [...(d.historico || []), { data: new Date().toISOString(), acao, detalhes }],
+          alteradoPor: quem, alteradoEm: firebase.firestore.FieldValue.serverTimestamp(),
+        });
+      });
+      if (mudou) flash(novo ? "Observação do item salva." : "Observação do item removida.");
+      return true;
+    } catch (e) { flash("Não foi possível salvar a observação: " + e.message, "err"); return false; }
   }
   // Só sugere (nunca move sozinho):
   //  1) item entrou em confecção/pronto e o pedido ainda está antes da etapa de confecção → mover para a confecção;
@@ -1508,7 +1551,7 @@ function PedidosApp() {
 
       {modal === "detail" && detailOrder && (
         <Overlay onClose={() => setModal(null)}>
-          <DetailPanel o={detailOrder} onClose={() => setModal(null)} onEdit={() => openEdit(detailOrder)} onDelete={() => setConfirmDel(detailOrder.id)} onNf={() => nfAbrir(detailOrder, "todas")} onItens={(idx, sit) => marcarItens(detailOrder, idx, sit)} />
+          <DetailPanel o={detailOrder} onClose={() => setModal(null)} onEdit={() => openEdit(detailOrder)} onDelete={() => setConfirmDel(detailOrder.id)} onNf={() => nfAbrir(detailOrder, "todas")} onItens={(idx, sit) => marcarItens(detailOrder, idx, sit)} onObs={(k, t) => salvarObsItem(detailOrder, k, t)} />
         </Overlay>
       )}
 
@@ -1685,10 +1728,15 @@ function OrderCard({ o, stage, onOpen, onEdit, onDel, onNext, onPrev, nfAct }) {
 }
 
 /* ---------- Detalhes ---------- */
-function DetailPanel({ o, onClose, onEdit, onDelete, onNf, onItens }) {
+function DetailPanel({ o, onClose, onEdit, onDelete, onNf, onItens, onObs }) {
   const [tab, setTab] = useState("info");
   const [filtroIt, setFiltroIt] = useState("todos");
   const [busy, setBusy] = useState(false);
+  const [obsEd, setObsEd] = useState(null);   // { n, txt } enquanto uma observação está sendo digitada
+  async function salvaObs() {
+    if (busy || !obsEd) return; setBusy(true);
+    try { if (await onObs(obsEd.n, obsEd.txt)) setObsEd(null); } finally { setBusy(false); }
+  }
   async function mudaItens(idx, sit) { if (busy) return; setBusy(true); try { await onItens(idx, sit); } finally { setBusy(false); } }
   const stages = useStages();
   const fields = useFields();
@@ -1773,6 +1821,24 @@ function DetailPanel({ o, onClose, onEdit, onDelete, onNf, onItens }) {
                         onChange={e => mudaItens([n], e.target.value)}>
                         {SIT_ORDEM.map(k => <option key={k} value={k}>{SIT_INFO[k].nome}</option>)}
                       </select>
+                      <div className="obsx">
+                        {obsEd && obsEd.n === n ? (
+                          <div className="obs-ed">
+                            <textarea autoFocus maxLength={600} value={obsEd.txt} placeholder="Ex.: cliente pediu urgência, trocar a cor, aguardando arte…" aria-label={"Observação do item " + (n + 1)}
+                              onChange={e => setObsEd({ n, txt: e.target.value })} />
+                            <div className="obs-act">
+                              <button type="button" className="btn sm primary" disabled={busy} onClick={salvaObs}>Salvar observação</button>
+                              <button type="button" className="btn sm" disabled={busy} onClick={() => setObsEd(null)}>Cancelar</button>
+                              <small>{obsEd.txt.length}/600 · vai para o histórico</small>
+                            </div>
+                          </div>
+                        ) : (
+                          <>
+                            {i.obs && <p className="obs-t">{i.obs}</p>}
+                            <button type="button" className="obs-b" disabled={busy || !!obsEd} onClick={() => setObsEd({ n, txt: i.obs || "" })}>{i.obs ? "Editar observação" : "+ Observação"}</button>
+                          </>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>
